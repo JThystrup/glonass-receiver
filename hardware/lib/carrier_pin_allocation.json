@@ -1,0 +1,176 @@
+{
+ "derived": "nets from the Rev D carrier schematic (U8, hardware/carrier); balls, banks and dual functions from Lattice's ECP5U-25 pinout file FPGA-SC-02033 rev 2.0, CABGA256 column (hardware/lib/FPGA-SC-02033-2-0-ECP5U-25-Pinout.csv)",
+ "device": "LFE5U-25F-6BG256C (caBGA256)",
+ "blocks": {
+  "unitA_fifo": {
+   "banks": "2",
+   "assignments": {
+    "FT_RXF_N": "K15",
+    "FT_TXE_N": "J15",
+    "FT_CLK60": "K16",
+    "FT_RD_N": "K14",
+    "FT_WR_N": "H15",
+    "FT_OE_N": "J14",
+    "FT_CLK12": "G16",
+    "FD0": "G15",
+    "FD1": "F16",
+    "FD2": "F12",
+    "FD3": "E15",
+    "FD4": "F13",
+    "FD5": "D16",
+    "FD6": "D14",
+    "FD7": "C14",
+    "FT_SIWU_N": "B15"
+   },
+   "spares": [
+    "J16",
+    "G14"
+   ]
+  },
+  "unitB_rf": {
+   "banks": "0,7",
+   "assignments": {
+    "PLL_LD": "C6",
+    "ANTFLAG": "B6",
+    "ADC_I1": "A5",
+    "ADC_I0": "A6",
+    "ADC_Q1": "E6",
+    "ADC_Q0": "D6",
+    "SPI_CS_N": "F1",
+    "SPI_SCLK": "G2",
+    "SPI_SDATA": "H3",
+    "CLKOUT_19M2": "A7"
+   },
+   "spares": [
+    "C2",
+    "G3",
+    "D1",
+    "E2",
+    "E3",
+    "F3",
+    "F4",
+    "F5",
+    "K2"
+   ],
+   "note": "The seven signals the MAX2769B drives enter bank 0 (top bank, +3V3_DIG, LVCMOS33): its clamp is programmable and it tolerates hot-socketing. Bank 7 is a left bank on +2V5_IO7 whose clamp to VCCIO is always on, so 3.0 V inputs are not supported there (FPGA-TN-02032 Table 4.2). CLKOUT_19M2 is on A7 = PT29A/PCLKT0_0, a true primary-clock pad. The three FPGA->module outputs are on bank 7 at 2.5 V, so the MAX2769B never sees more than VOH 2.625 V."
+  },
+  "sdram": {
+   "banks": "1,3,6",
+   "assignments": {
+    "SDRAM_BA0": "P2",
+    "SDRAM_BA1": "M4",
+    "SDRAM_CS_N": "N3",
+    "SDRAM_RAS_N": "N4",
+    "SDRAM_CAS_N": "P3",
+    "SDRAM_WE_N": "R4",
+    "SDRAM_CKE": "T3",
+    "SDRAM_CLK": "R5",
+    "SDRAM_DQML": "T4",
+    "SDRAM_DQMH": "M5",
+    "SDRAM_A0": "N11",
+    "SDRAM_A1": "M11",
+    "SDRAM_A2": "M12",
+    "SDRAM_A3": "T14",
+    "SDRAM_A4": "R13",
+    "SDRAM_A5": "R14",
+    "SDRAM_A6": "P13",
+    "SDRAM_A7": "N14",
+    "SDRAM_A8": "R16",
+    "SDRAM_A9": "M13",
+    "SDRAM_A10": "P16",
+    "SDRAM_A11": "M14",
+    "SDRAM_A12": "L14",
+    "SDRAM_DQ0": "B14",
+    "SDRAM_DQ1": "E13",
+    "SDRAM_DQ2": "D13",
+    "SDRAM_DQ3": "C13",
+    "SDRAM_DQ4": "B13",
+    "SDRAM_DQ5": "E12",
+    "SDRAM_DQ6": "D12",
+    "SDRAM_DQ7": "C12",
+    "SDRAM_DQ8": "B12",
+    "SDRAM_DQ9": "A12",
+    "SDRAM_DQ10": "A11",
+    "SDRAM_DQ11": "D11",
+    "SDRAM_DQ12": "A10",
+    "SDRAM_DQ13": "A9",
+    "SDRAM_DQ14": "E9",
+    "SDRAM_DQ15": "D9"
+   },
+   "spares": [
+    "R1",
+    "N5",
+    "M6",
+    "N6",
+    "P6",
+    "P12",
+    "P11"
+   ]
+  },
+  "unitE_misc": {
+   "banks": "0",
+   "assignments": {
+    "USER_LED": "B5",
+    "USER_BTN_N": "C5",
+    "FPGA_TP1": "D5",
+    "FPGA_TP2": "E5"
+   },
+   "spares": [],
+   "note": "The clock pad of this bank, A7 (PT29A/PCLKT0_0), carries CLKOUT_19M2 (unitB_rf)."
+  },
+  "mcu_link": {
+   "banks": "0",
+   "assignments": {
+    "MCU_SPI_NSS": "D4",
+    "MCU_SPI_SCK": "E4",
+    "MCU_SPI_MISO": "A4",
+    "MCU_SPI_MOSI": "B3",
+    "MCU_CLK_19M2": "A3"
+   },
+   "note": "SPI slave link + 19.2 MHz HSE pass-through to U11 (STM32G474CEU6), schematic page 9.",
+   "spares": []
+  },
+  "expansion_header": {
+   "banks": "6,3 (both +3V3_DIG VCCIO)",
+   "note": "J6, 2x20 0.1in header on the bottom edge. Symbol unit 11 of LFE5U-25F_caBGA256. Net EXP_<ball> maps 1:1 to the LOCATE COMP site. Pairs are on adjacent header pins (odd/even).",
+   "assignments": {
+    "EXP_K4": "K4 PL29A GR_PCLK6_0 (J6-3)",
+    "EXP_K5": "K5 PL29B (J6-4)",
+    "EXP_L4": "L4 PL29C GR_PCLK6_1 (J6-5)",
+    "EXP_L5": "L5 PL29D (J6-6)",
+    "EXP_L1": "L1 PL26A PCLKT6_1 (J6-7)",
+    "EXP_L2": "L2 PL26B PCLKC6_1 (J6-8)",
+    "EXP_M1": "M1 PL26C PCLKT6_0 (J6-9)",
+    "EXP_M2": "M2 PL26D PCLKC6_0 (J6-10)",
+    "EXP_P5": "P5 PL47D LLC_GPLL0C_IN (J6-12)",
+    "EXP_L3": "L3 PL32C (J6-13)",
+    "EXP_M3": "M3 PL32D (J6-14)",
+    "EXP_P4": "P4 PL41A (J6-15)",
+    "EXP_R3": "R3 PL41B (J6-16)",
+    "EXP_R2": "R2 PL38C (J6-17)",
+    "EXP_T2": "T2 PL38D (J6-18)",
+    "EXP_N1": "N1 PL32A (J6-19)",
+    "EXP_P1": "P1 PL35A (J6-20)",
+    "EXP_T13": "T13 PR44B bank 3 (J6-22)",
+    "EXP_R15": "R15 PR38C bank 3 (J6-23)",
+    "EXP_T15": "T15 PR38D bank 3 (J6-24)",
+    "EXP_N16": "N16 PR32A bank 3 (J6-25)",
+    "EXP_P15": "P15 PR32B bank 3 (J6-26)"
+   },
+   "mcu": {
+    "EXP_PA0": "U11-8 (J6-29)",
+    "EXP_PA1": "U11-9 (J6-30)",
+    "EXP_PA2": "U11-10 (J6-31)",
+    "EXP_PA3": "U11-11 (J6-32)",
+    "EXP_PB4": "U11-42 (J6-33)",
+    "EXP_PB5": "U11-43 (J6-34)",
+    "EXP_PB6": "U11-44 (J6-35)",
+    "EXP_PB7": "U11-45 (J6-36)",
+    "EXP_PB10": "U11-22 (J6-38)",
+    "EXP_PB11": "U11-24 (J6-40)"
+   },
+   "power": "J6-1/27 +3V3_DIG, J6-2 +5V_SW, GND on 11/21/28/37/39"
+  }
+ },
+ "unexposed_io_balls": "71 of 197 caBGA256 I/O balls are not present in the schematic symbol; they float, which is safe for an unconfigured/unused ECP5 I/O (weak pulldown until configured, unused after). Expose on demand."
+}

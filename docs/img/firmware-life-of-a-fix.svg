@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-labelledby="t d">
+<title id="t">The life of a fix</title>
+<desc id="d">Ten steps from boot to output on the primary image: boot, stream start, search, hand-off, tracking, navigation data and measurements on the FPGA's CPU; the position on the STM32; the time back on the FPGA's CPU; and the output on the STM32's USB port. Tracking runs in the 1 kHz interrupt, the other FPGA steps in the main loop.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1000" height="640" fill="#ffffff"/>
+<rect x="24" y="40" width="205" height="124" rx="8" fill="#e8f4ec" stroke="#2f7a45" stroke-width="1.6"/>
+<text x="126.5" y="84.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">1  Boot</text>
+<text x="126.5" y="105.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">probe the correlator,</text>
+<text x="126.5" y="120.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">check the front end,</text>
+<text x="126.5" y="135.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">wait for the clocks</text>
+<rect x="273" y="40" width="205" height="124" rx="8" fill="#e8f4ec" stroke="#2f7a45" stroke-width="1.6"/>
+<text x="375.5" y="84.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">2  Stream start</text>
+<text x="375.5" y="105.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">hub cleared, correlator reset,</text>
+<text x="375.5" y="120.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">sample counter runs from 0</text>
+<text x="375.5" y="135.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">(TTFF counts from here)</text>
+<rect x="522" y="40" width="205" height="124" rx="8" fill="#e8f4ec" stroke="#2f7a45" stroke-width="1.6"/>
+<text x="624.5" y="84.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">3  Search</text>
+<text x="624.5" y="105.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">14 channels, k = -7 to +6,</text>
+<text x="624.5" y="120.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">one Doppler bin per pass;</text>
+<text x="624.5" y="135.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">the strongest verified again</text>
+<rect x="771" y="40" width="205" height="124" rx="8" fill="#e8f4ec" stroke="#2f7a45" stroke-width="1.6"/>
+<text x="873.5" y="84.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">4  Hand-off</text>
+<text x="873.5" y="105.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">candidate -&gt; LOAD words</text>
+<text x="873.5" y="120.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">into a correlator channel,</text>
+<text x="873.5" y="135.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">start sample just ahead</text>
+<rect x="24" y="234" width="205" height="124" rx="8" fill="#fdf0e1" stroke="#b3641a" stroke-width="1.6"/>
+<text x="126.5" y="278.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">5  Tracking</text>
+<text x="126.5" y="299.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">1 ms records, carrier and</text>
+<text x="126.5" y="314.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">code loops, C/N0, code-lock</text>
+<text x="126.5" y="329.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">test (interrupt, block RAM)</text>
+<rect x="273" y="234" width="205" height="124" rx="8" fill="#e8f4ec" stroke="#2f7a45" stroke-width="1.6"/>
+<text x="375.5" y="278.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">6  Navigation data</text>
+<text x="375.5" y="299.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">2 s strings, 30 s frames:</text>
+<text x="375.5" y="314.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">ephemeris, date, time mark</text>
+<text x="375.5" y="329.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">give each channel its time</text>
+<rect x="522" y="234" width="205" height="124" rx="8" fill="#e8f4ec" stroke="#2f7a45" stroke-width="1.6"/>
+<text x="624.5" y="278.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">7  Measurements</text>
+<text x="624.5" y="299.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">once a second: a transmit</text>
+<text x="624.5" y="314.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">time, Doppler and C/N0 per</text>
+<text x="624.5" y="329.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">satellite, sent to the STM32</text>
+<rect x="771" y="234" width="205" height="124" rx="8" fill="#eaf1fb" stroke="#3b5b92" stroke-width="1.6"/>
+<text x="873.5" y="278.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">8  Position</text>
+<text x="873.5" y="299.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">snapshot solver (4 satellites,</text>
+<text x="873.5" y="314.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">or 3 and a held height),</text>
+<text x="873.5" y="329.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">then the Kalman filter</text>
+<rect x="24" y="428" width="205" height="124" rx="8" fill="#e8f4ec" stroke="#2f7a45" stroke-width="1.6"/>
+<text x="126.5" y="472.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">9  Time</text>
+<text x="126.5" y="493.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">clock filter on the sample</text>
+<text x="126.5" y="508.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">counter takes the solution's</text>
+<text x="126.5" y="523.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">time: UTC labels, PPS edge</text>
+<rect x="273" y="428" width="205" height="124" rx="8" fill="#eaf1fb" stroke="#3b5b92" stroke-width="1.6"/>
+<text x="375.5" y="472.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">10  Output</text>
+<text x="375.5" y="493.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">position sentences (STM32)</text>
+<text x="375.5" y="508.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">and $PGLNS lines (FPGA),</text>
+<text x="375.5" y="523.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">merged on the USB port</text>
+<polyline points="229,102.0 273,102.0" fill="none" stroke="#444444" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="478,102.0 522,102.0" fill="none" stroke="#444444" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="727,102.0 771,102.0" fill="none" stroke="#444444" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="873.5,164 873.5,199 126.5,199 126.5,234" fill="none" stroke="#444444" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="229,296.0 273,296.0" fill="none" stroke="#444444" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="478,296.0 522,296.0" fill="none" stroke="#444444" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="727,296.0 771,296.0" fill="none" stroke="#444444" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="873.5,358 873.5,393 126.5,393 126.5,428" fill="none" stroke="#444444" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="229,490.0 273,490.0" fill="none" stroke="#444444" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="522" y="464" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#555555">This is the primary image (ENGINE=mcu).</text>
+<text x="522" y="486" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#555555">On the two fallback images (ENGINE=local) steps 8 and 10 run in</text>
+<text x="522" y="504" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#555555">the main loop of the FPGA's CPU as well, without the Kalman filter,</text>
+<text x="522" y="522" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#555555">and the output leaves through a UART on test points TP6 and TP7.</text>
+<text x="24" y="584" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#555555">A lost channel is restarted or given the next candidate (4); the background search keeps looking for new satellites while the others track (3).</text>
+<rect x="24" y="604" width="16" height="14" rx="3" fill="#e8f4ec" stroke="#2f7a45" stroke-width="1.6"/>
+<text x="46" y="616" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#555555">FPGA CPU: main loop</text>
+<rect x="184" y="604" width="16" height="14" rx="3" fill="#fdf0e1" stroke="#b3641a" stroke-width="1.6"/>
+<text x="206" y="616" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#555555">FPGA CPU: 1 kHz interrupt</text>
+<rect x="372" y="604" width="16" height="14" rx="3" fill="#eaf1fb" stroke="#3b5b92" stroke-width="1.6"/>
+<text x="394" y="616" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#555555">STM32</text>
+<text x="470" y="616" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#555555">Steps 3 to 10 repeat for a satellite without going back to 1 or 2.</text>
+</svg>

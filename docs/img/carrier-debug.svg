@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 690" width="1180" height="690" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img">
+<title>Carrier Rev D debug connectors J2 and J5 and the bring-up UART</title>
+<desc>Pinout of the 6-pin JTAG header J2 with the matching SEGGER J-Link 20-pin numbers, the 10-pin SWD header J5, and the three wires of the UART on test points TP6 and TP7.</desc>
+<defs><marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474f"/></marker><marker id="a-clock" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ef6c00"/></marker><marker id="a-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1565c0"/></marker><marker id="a-status" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00796b"/></marker><marker id="a-spi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8e24aa"/></marker><marker id="a-pps" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker><marker id="a-3v3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62828"/></marker><marker id="a-gnd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#546e7a"/></marker><pattern id="hatch-red" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#ffcdd2"/><line x1="0" y1="0" x2="0" y2="8" stroke="#e57373" stroke-width="2.2"/></pattern><pattern id="hatch-grey" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#f5f5f5"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cfd8dc" stroke-width="2"/></pattern><pattern id="hatch-amber" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff8e1"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ffcc80" stroke-width="2"/></pattern></defs>
+<rect width="1180" height="690" fill="#ffffff"/>
+<text x="590" y="32" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#263238" text-anchor="middle">Carrier Rev D: J2 (FPGA JTAG), J5 (STM32 SWD) and the UART</text>
+<text x="590" y="54" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#455a64" text-anchor="middle">Pin names are read from the PCB netlist. 3.3 V logic only. The probe senses +3V3_DIG, it never powers the board.</text>
+<text x="40" y="96" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#263238" text-anchor="start">J2: FPGA JTAG, 1 x 6, 2.54 mm</text>
+<text x="40" y="118" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#455a64" text-anchor="start">Pin 1 (square pad) is at the left end, seen from above.</text>
+<rect x="60" y="140" width="86" height="34" rx="5" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="103" y="163" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#b71c1c" text-anchor="middle">pin 1</text>
+<text x="103" y="196" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#b71c1c" text-anchor="middle">+3V3_DIG</text>
+<line x1="103" y1="202" x2="103" y2="224" stroke="#90a4ae" stroke-width="1.4"/>
+<rect x="63" y="224" width="80" height="32" rx="5" fill="#ffffff" stroke="#90a4ae" stroke-width="1.2"/>
+<text x="103" y="245" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#263238" text-anchor="middle">J-Link 1</text>
+<text x="103" y="274" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="middle">VTref</text>
+<rect x="160" y="140" width="86" height="34" rx="5" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="203" y="163" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0d47a1" text-anchor="middle">pin 2</text>
+<text x="203" y="196" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#0d47a1" text-anchor="middle">TDO</text>
+<line x1="203" y1="202" x2="203" y2="224" stroke="#90a4ae" stroke-width="1.4"/>
+<rect x="163" y="224" width="80" height="32" rx="5" fill="#ffffff" stroke="#90a4ae" stroke-width="1.2"/>
+<text x="203" y="245" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#263238" text-anchor="middle">J-Link 13</text>
+<text x="203" y="274" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="middle">TDO</text>
+<rect x="260" y="140" width="86" height="34" rx="5" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="303" y="163" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0d47a1" text-anchor="middle">pin 3</text>
+<text x="303" y="196" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#0d47a1" text-anchor="middle">TDI</text>
+<line x1="303" y1="202" x2="303" y2="224" stroke="#90a4ae" stroke-width="1.4"/>
+<rect x="263" y="224" width="80" height="32" rx="5" fill="#ffffff" stroke="#90a4ae" stroke-width="1.2"/>
+<text x="303" y="245" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#263238" text-anchor="middle">J-Link 5</text>
+<text x="303" y="274" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="middle">TDI</text>
+<rect x="360" y="140" width="86" height="34" rx="5" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="403" y="163" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0d47a1" text-anchor="middle">pin 4</text>
+<text x="403" y="196" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#0d47a1" text-anchor="middle">TMS</text>
+<line x1="403" y1="202" x2="403" y2="224" stroke="#90a4ae" stroke-width="1.4"/>
+<rect x="363" y="224" width="80" height="32" rx="5" fill="#ffffff" stroke="#90a4ae" stroke-width="1.2"/>
+<text x="403" y="245" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#263238" text-anchor="middle">J-Link 7</text>
+<text x="403" y="274" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="middle">TMS</text>
+<rect x="460" y="140" width="86" height="34" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.6"/>
+<text x="503" y="163" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#bf360c" text-anchor="middle">pin 5</text>
+<text x="503" y="196" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#bf360c" text-anchor="middle">TCK</text>
+<line x1="503" y1="202" x2="503" y2="224" stroke="#90a4ae" stroke-width="1.4"/>
+<rect x="463" y="224" width="80" height="32" rx="5" fill="#ffffff" stroke="#90a4ae" stroke-width="1.2"/>
+<text x="503" y="245" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#263238" text-anchor="middle">J-Link 9</text>
+<text x="503" y="274" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="middle">TCK</text>
+<rect x="560" y="140" width="86" height="34" rx="5" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="603" y="163" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#37474f" text-anchor="middle">pin 6</text>
+<text x="603" y="196" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#37474f" text-anchor="middle">GND</text>
+<line x1="603" y1="202" x2="603" y2="224" stroke="#90a4ae" stroke-width="1.4"/>
+<rect x="563" y="224" width="80" height="32" rx="5" fill="#ffffff" stroke="#90a4ae" stroke-width="1.2"/>
+<text x="603" y="245" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#263238" text-anchor="middle">J-Link 4</text>
+<text x="603" y="274" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="middle">GND</text>
+<text x="40" y="300" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#455a64" text-anchor="start">J-Link numbers are pins of the probe's 20-pin connector. The probe senses the voltage on pin 1 (VTref).</text>
+<text x="40" y="320" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#455a64" text-anchor="start">Check the chain with: python scripts/carrier_load.py detect --flash   (expect IDCODE 0x41111043)</text>
+<text x="40" y="372" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#263238" text-anchor="start">J5: STM32 SWD, 2 x 5, 1.27 mm (Cortex 10-pin)</text>
+<text x="40" y="394" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#455a64" text-anchor="start">Pin 1 is the top left pad, seen from above with the USB-C ports at the right.</text>
+<rect x="250" y="414" width="56" height="32" rx="5" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="278" y="435.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#b71c1c" text-anchor="middle">1</text>
+<text x="238" y="428" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#b71c1c" text-anchor="end">+3V3_DIG</text>
+<text x="238" y="443" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="end">voltage sense</text>
+<rect x="314" y="414" width="56" height="32" rx="5" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="342" y="435.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0d47a1" text-anchor="middle">2</text>
+<text x="382" y="428" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#0d47a1" text-anchor="start">SWDIO</text>
+<rect x="250" y="454" width="56" height="32" rx="5" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="278" y="475.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#37474f" text-anchor="middle">3</text>
+<text x="238" y="468" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#37474f" text-anchor="end">GND</text>
+<rect x="314" y="454" width="56" height="32" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.6"/>
+<text x="342" y="475.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#bf360c" text-anchor="middle">4</text>
+<text x="382" y="468" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#bf360c" text-anchor="start">SWCLK</text>
+<rect x="250" y="494" width="56" height="32" rx="5" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="278" y="515.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#37474f" text-anchor="middle">5</text>
+<text x="238" y="508" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#37474f" text-anchor="end">GND</text>
+<rect x="314" y="494" width="56" height="32" rx="5" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="342" y="515.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0d47a1" text-anchor="middle">6</text>
+<text x="382" y="508" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#0d47a1" text-anchor="start">SWO</text>
+<text x="382" y="523" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="start">trace output</text>
+<rect x="250" y="534" width="56" height="32" rx="5" fill="#f5f5f5" stroke="#b0bec5" stroke-width="1.6"/>
+<text x="278" y="555.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#78909c" text-anchor="middle">7</text>
+<text x="238" y="548" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#78909c" text-anchor="end">NC</text>
+<text x="238" y="563" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="end">not connected</text>
+<rect x="314" y="534" width="56" height="32" rx="5" fill="#f5f5f5" stroke="#b0bec5" stroke-width="1.6"/>
+<text x="342" y="555.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#78909c" text-anchor="middle">8</text>
+<text x="382" y="548" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#78909c" text-anchor="start">NC</text>
+<text x="382" y="563" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="start">not connected</text>
+<rect x="250" y="574" width="56" height="32" rx="5" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="278" y="595.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#37474f" text-anchor="middle">9</text>
+<text x="238" y="588" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#37474f" text-anchor="end">GND</text>
+<rect x="314" y="574" width="56" height="32" rx="5" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="342" y="595.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0d47a1" text-anchor="middle">10</text>
+<text x="382" y="588" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#0d47a1" text-anchor="start">NRST</text>
+<text x="382" y="603" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="start">reset</text>
+<text x="40" y="638" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#455a64" text-anchor="start">Odd pins in the left column, even pins in the right. Pins 7 and 8 are not connected on the board.</text>
+<text x="40" y="658" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#455a64" text-anchor="start">The J-Link needs its Cortex-M adapter for this 1.27 mm connector. Flash with: make -C firmware/stm32 flash</text>
+<text x="700" y="96" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#263238" text-anchor="start">Bring-up UART on test points</text>
+<text x="700" y="118" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#b71c1c" text-anchor="start">A 3.3 V USB-UART dongle. Never connect its 5 V or VCC pin.</text>
+<text x="700" y="150" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#455a64" text-anchor="start">Carrier</text>
+<text x="1000" y="150" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#455a64" text-anchor="start">USB-UART dongle</text>
+<rect x="700" y="164" width="150" height="38" rx="5" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="712" y="188" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0d47a1" text-anchor="start">TP6</text>
+<text x="838" y="188" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0d47a1" text-anchor="end">FPGA TX</text>
+<line x1="850" y1="183" x2="1000" y2="183" stroke="#1565c0" stroke-width="2.4" marker-end="url(#a-data)"/>
+<rect x="1000" y="164" width="150" height="38" rx="5" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1012" y="188" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0d47a1" text-anchor="start">dongle RX</text>
+<rect x="700" y="218" width="150" height="38" rx="5" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="712" y="242" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0d47a1" text-anchor="start">TP7</text>
+<text x="838" y="242" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#0d47a1" text-anchor="end">FPGA RX</text>
+<line x1="850" y1="237" x2="1000" y2="237" stroke="#1565c0" stroke-width="2.4" marker-start="url(#a-data)"/>
+<rect x="1000" y="218" width="150" height="38" rx="5" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1012" y="242" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0d47a1" text-anchor="start">dongle TX</text>
+<rect x="700" y="272" width="150" height="38" rx="5" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="712" y="296" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#37474f" text-anchor="start">J2 pin 6</text>
+<text x="838" y="296" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#37474f" text-anchor="end">GND</text>
+<line x1="850" y1="291" x2="1000" y2="291" stroke="#546e7a" stroke-width="2.4"/>
+<rect x="1000" y="272" width="150" height="38" rx="5" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="1012" y="296" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#37474f" text-anchor="start">dongle GND</text>
+<text x="700" y="340" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#455a64" text-anchor="start">115200 baud, 8 data bits, no parity, 1 stop bit (8N1).</text>
+<text x="700" y="362" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#455a64" text-anchor="start">TP6 and TP7 sit in one row with TP2 (+3V3_DIG)</text>
+<text x="700" y="380" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#455a64" text-anchor="start">and TP4 (+1V1_CORE), 4 mm apart: keep clips off TP2 and TP4.</text>
+<text x="700" y="402" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#455a64" text-anchor="start">A GND pin of J6 also works for the dongle ground.</text>
+</svg>

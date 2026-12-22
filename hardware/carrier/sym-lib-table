@@ -1,0 +1,6 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "glonass") (type "KiCad") (uri "${KIPRJMOD}/../lib/symbols/glonass.kicad_sym") (options "") (descr ""))
+  (lib (name "glonass_fpga") (type "KiCad") (uri "${KIPRJMOD}/../lib/symbols/glonass_fpga.kicad_sym") (options "") (descr ""))
+  (lib (name "glonass_power") (type "KiCad") (uri "${KIPRJMOD}/../lib/symbols/glonass_power.kicad_sym") (options "") (descr "project rail symbols"))
+)

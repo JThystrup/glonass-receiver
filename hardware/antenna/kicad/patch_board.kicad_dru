@@ -1,0 +1,6 @@
+(version 1)
+# ANT1 pad 2 is a static-bleed via at the patch centre, net-tied to the patch (pad 1). KiCad's net tie covers the
+# copper-to-copper overlap but not the hole-clearance check between the patch copper and the via's hole.
+(rule "ANT1 centre short (net tie)"
+  (constraint hole_clearance (min 0mm))
+  (condition "A.memberOfFootprint('ANT1') && B.memberOfFootprint('ANT1')"))

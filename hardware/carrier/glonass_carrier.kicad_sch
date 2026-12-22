@@ -1,0 +1,2138 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "dfe1f610-570b-4540-9c84-7a203201bead")
+	(paper "A3")
+	(title_block
+		(title "GLONASS L1OF carrier - FPGA main board")
+		(date "2026-10-17")
+		(rev "D")
+		(company "jthystrup")
+		(comment 1 "Contract: hardware/INTERFACE.md rev A | FW authority: hardware/FIRMWARE_REQUIRED.md")
+		(comment 2 "root sheet: block diagram of the eight sheets")
+		(comment 3 "Rev D: drawing issue 2 with the approved changes (ECO) applied")
+	)
+	(lib_symbols
+		(symbol "Mechanical:Fiducial"
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "FID"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Fiducial"
+				(at 0 3.175 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Fiducial Marker"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "fiducial marker"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Fiducial*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Fiducial_0_1"
+				(circle
+					(center 0 0)
+					(radius 1.27)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Mechanical:MountingHole"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "H"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "MountingHole"
+				(at 0 3.175 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Mounting Hole without connection"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "mounting hole"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "MountingHole*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "MountingHole_0_1"
+				(circle
+					(center 0 0)
+					(radius 1.27)
+					(stroke
+						(width 1.27)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(rectangle
+		(start 20.32 162.56)
+		(end 127 190.5)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "058359ba-9d7c-5015-99e3-d94629493791")
+	)
+	(polyline
+		(pts
+			(xy 225.52 133.82) (xy 223.52 134.62) (xy 225.52 135.42)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "35939b4d-1320-55ec-8f93-258524b91021")
+	)
+	(rectangle
+		(start 299.72 203.2)
+		(end 383.54 246.38)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "45d12253-cd0d-5875-b0ef-1cd57ddf8693")
+	)
+	(rectangle
+		(start 149.86 25.4)
+		(end 231.14 228.6)
+		(stroke
+			(width 0.25)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "4a85197c-3b80-59bf-a53d-8dffdb1ed9e9")
+	)
+	(polyline
+		(pts
+			(xy 225.52 93.18) (xy 223.52 93.98) (xy 225.52 94.78)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "4e3edef2-9c70-5bef-82f4-dd655d241514")
+	)
+	(polyline
+		(pts
+			(xy 297.72 150.66) (xy 299.72 149.86) (xy 297.72 149.06)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "7064b91b-2442-5d5d-aaa7-2804082db1e3")
+	)
+	(polyline
+		(pts
+			(xy 225.52 105.88) (xy 223.52 106.68) (xy 225.52 107.48)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "724fe835-2f91-5adb-b278-44bf9c26799a")
+	)
+	(polyline
+		(pts
+			(xy 155.48 127.8) (xy 157.48 127) (xy 155.48 126.2)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "7402b6a4-4147-5098-9531-663489992d11")
+	)
+	(polyline
+		(pts
+			(xy 85.82 141.44) (xy 83.82 142.24) (xy 85.82 143.04)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "74983b44-7881-5449-86c9-654e2034de57")
+	)
+	(polyline
+		(pts
+			(xy 297.72 84.62) (xy 299.72 83.82) (xy 297.72 83.02)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "74c2a070-82d0-5387-8586-4cfcb1d59ee2")
+	)
+	(polyline
+		(pts
+			(xy 339.56 168.18) (xy 340.36 170.18) (xy 341.16 168.18)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "7a3367e0-e3e2-5513-b0e8-e1627b1e99ef")
+	)
+	(polyline
+		(pts
+			(xy 297.72 107.48) (xy 299.72 106.68) (xy 297.72 105.88)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "82ea7ee7-a01c-5f0c-bbe9-cea92e21352e")
+	)
+	(rectangle
+		(start 299.72 30.48)
+		(end 383.54 63.5)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "c054e3f8-a11f-5511-af0a-07d79ff9c666")
+	)
+	(polyline
+		(pts
+			(xy 297.72 125.26) (xy 299.72 124.46) (xy 297.72 123.66)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "d343db38-1e2b-58ef-b696-014631bb76d3")
+	)
+	(polyline
+		(pts
+			(xy 225.52 123.66) (xy 223.52 124.46) (xy 225.52 125.26)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "df442945-e9e3-5b2b-880e-e827884b2c7f")
+	)
+	(rectangle
+		(start 20.32 30.48)
+		(end 129.54 71.12)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "e06c4a36-6296-50a3-bc5a-8938732a53ec")
+	)
+	(rectangle
+		(start 20.32 203.2)
+		(end 121.92 231.14)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "e853e927-f3e9-5734-96bf-b924fb77413a")
+	)
+	(text "RF module TCXO 19.2 MHz -> J3 pin 4 -> CLKOUT_19M2 -> U8 ball A7 (PCLKT0_0)\n   -> U8 PLL x5 = 96 MHz: correlator and SDRAM_CLK (through R49, p.8)\n   -> U8 ball A3 -> MCU_CLK_19M2 -> R51 -> U11 PF0 (HSE bypass) -> SYSCLK 168 MHz\nY1 12 MHz crystal -> U7 OSCI / OSCO. FT_CLK12 (U8 ball G16) ends at R19, which is DNP.\nU7 ACBUS5 (60 MHz) -> R15 -> FT_CLK60 -> U8 ball K16 (PCLKT2_0)\nU8 ball N9 (MCLK) -> R36 -> U9 pin 6, during configuration only"
+		(exclude_from_sim no)
+		(at 22.86 172.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "03140c8b-9ea0-58c9-9ca2-786a7be461a5")
+	)
+	(text "FT_CLK12 (R19 DNP) FT_OE_N FT_RD_N FT_SIWU_N\nFT_WR_N (5)"
+		(exclude_from_sim no)
+		(at 236.22 148.59 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "06ac019f-c0c0-5fb3-9f63-556a70fc9acf")
+	)
+	(text "J3 socket to the RF module\n= interface 'J1' of hardware/INTERFACE.md\nFB5 filter: +3V3_DIG -> +3V3_J1"
+		(exclude_from_sim no)
+		(at 22.86 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "0e12c105-101b-5dbd-aac3-7cb54491940d")
+	)
+	(text "page 2"
+		(exclude_from_sim no)
+		(at 381 172.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right top)
+		)
+		(uuid "1dd7c33e-ef7d-5ebe-af31-f1fb61a708c3")
+	)
+	(text "page 8"
+		(exclude_from_sim no)
+		(at 220.98 170.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right top)
+		)
+		(uuid "2dfce05b-fba0-5dce-9cf3-0718ce2be5c6")
+	)
+	(text "U8G, U8H, U8I: bank 8 MSPI, sysCONFIG, JTAG\nU9 config flash, J2 JTAG, SW2 + C84, DS2, TP8, TP12"
+		(exclude_from_sim no)
+		(at 160.02 35.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "307058d5-0a3a-5c73-aacb-e378bfd13928")
+	)
+	(text "READ FIRST"
+		(exclude_from_sim no)
+		(at 22.86 33.02 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "31fb40fd-a093-5a1f-a479-5461988ab344")
+	)
+	(text "F1 fuse, D1 TVS; U5 LDO -> +3V3_FT (on with VBUS)\nQ1 - Q3 load switch -> +5V_SW (after enumeration)\nU3 / U4 bucks, U2 LDO, U1 supervisor -> PG_3V3"
+		(exclude_from_sim no)
+		(at 302.26 172.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "35744e3e-1218-501c-9108-8ad3014ac142")
+	)
+	(text "page 7"
+		(exclude_from_sim no)
+		(at 81.28 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right top)
+		)
+		(uuid "363019b2-1c55-5f0e-be81-bec2b7a738b2")
+	)
+	(text "2. Firmware settings (FW-n) and hardware hazards (HW-n): hardware/FIRMWARE_REQUIRED.md.\n   A sheet names the tag where it applies; the document holds the full text."
+		(exclude_from_sim no)
+		(at 22.86 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "382e2bbc-782c-5acc-8e32-e1c200342b78")
+	)
+	(text "3. Power-up: with VBUS present, +3V3_FT (U5) and +1V8_FT (U7) are on; +5V_SW and every\n   rail made from it start after USB enumeration (FT_PWREN_N low -> Q1 on)."
+		(exclude_from_sim no)
+		(at 22.86 45.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "3b99b847-66ce-5315-821f-1293fd0bed91")
+	)
+	(text "used on pages\n2, 3\n2\n2, 4\n2, 3\n3\n3\n2, 4, 5, 6, 7, 8, 9\n9\n7\n2, 6\n6, 7\n6\n3\n2, 6\nall"
+		(exclude_from_sim no)
+		(at 358.14 209.55 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "404c8225-5840-55f9-9402-42576220687e")
+	)
+	(text "5. Design: hardware/DESIGN.md. Earlier findings: hardware/carrier/REVIEW_FINDINGS.md."
+		(exclude_from_sim no)
+		(at 22.86 58.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "44b41fd6-371e-56d3-af8a-6081eb6b2bde")
+	)
+	(text "MECHANICAL (no pins, no nets)"
+		(exclude_from_sim no)
+		(at 22.86 205.74 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "472298dc-c8e1-5a94-a391-4c03104c7d64")
+	)
+	(text "MCU_CLK_19M2 MCU_SPI_MOSI MCU_SPI_NSS\nMCU_SPI_SCK (4)"
+		(exclude_from_sim no)
+		(at 236.22 82.55 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "556faa25-d037-5b4d-83a4-b1734eeb71b1")
+	)
+	(text "SHEET INDEX"
+		(exclude_from_sim no)
+		(at 302.26 33.02 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "580d921d-1f8a-51e0-b49e-1f269823434e")
+	)
+	(text "U8 LFE5U-25F-6BG256C - one device, drawn on four sheets"
+		(exclude_from_sim no)
+		(at 151.13 22.86 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "5c5cc871-472a-5bed-a6de-473e63725cf4")
+	)
+	(text "17 nets, all local"
+		(exclude_from_sim no)
+		(at 160.02 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "5c75a425-f718-54a1-86df-50251c999c2a")
+	)
+	(text "rail\n+5V_VBUS\n+5V_VBUS_F\n+5V_SW\n+3V3_FT\n+3V3_VPHY\n+3V3_VPLL\n+3V3_DIG\n+3V3_VDDA\n+3V3_J1\n+2V5_AUX\n+2V5_IO7\n+2V5_FLT\n+1V8_FT\n+1V1_CORE\nGND"
+		(exclude_from_sim no)
+		(at 302.26 209.55 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "5c767cd1-2b5c-594b-bac7-9e09f729c550")
+	)
+	(text "sheet name\n(root) block diagram\nPOWER\nUSB_FT2232H\nFPGA_IO\nFPGA_CONFIG\nFPGA_POWER\nRF_INTERFACE\nSDRAM\nMCU"
+		(exclude_from_sim no)
+		(at 309.88 36.83 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "6bfcb7c0-2401-5fe8-9ff1-99dfb05afeec")
+	)
+	(text "Rules: U8 PLL VCO never at 800 MHz (FW-9); STM32 turns HSI16 off once on its PLL (FW-8)."
+		(exclude_from_sim no)
+		(at 22.86 168.91 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "758969a3-f768-5985-afc5-193c3adfb3e0")
+	)
+	(text "U11 STM32G474CEU6, SPI slave of U8; HSE from U8 ball A3\nJ4 USB-C (device) with D3 ESD; J5 SWD 10-pin\nTP10 MCU_VBUS, TP11 MCU_BOOT0"
+		(exclude_from_sim no)
+		(at 302.26 78.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "76d2773f-18d2-502e-b29b-01d43cd93f08")
+	)
+	(text "FT_CLK60 FT_RXF_N FT_TXE_N (3)"
+		(exclude_from_sim no)
+		(at 236.22 133.35 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7a945e4f-8fc1-5322-95c9-185cffc59fb1")
+	)
+	(text "U2 LDO, enable PG_3V3\nFB4 from +2V5_AUX\nFB3 from +2V5_AUX, TP15\nU7 VREGOUT (pin 49)\nU4 buck, enable PG_3V3"
+		(exclude_from_sim no)
+		(at 320.04 229.87 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "8283f9af-1d83-5232-a5fc-2edb242db135")
+	)
+	(text "CLOCKS"
+		(exclude_from_sim no)
+		(at 22.86 165.1 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "8cea993b-5cdf-55d7-ada1-1fc06b4fd918")
+	)
+	(text "page\n1\n2\n3\n4\n5\n6\n7\n8\n9"
+		(exclude_from_sim no)
+		(at 302.26 36.83 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "8e861934-de3f-57a8-9062-09362ed0ac50")
+	)
+	(text "file\nglonass_carrier.kicad_sch\npower.kicad_sch\nusb_ft2232h.kicad_sch\nfpga_io.kicad_sch\nfpga_config.kicad_sch\nfpga_power.kicad_sch\nrf_interface.kicad_sch\nsdram.kicad_sch\nmcu_pvt.kicad_sch"
+		(exclude_from_sim no)
+		(at 345.44 36.83 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "91cedf29-08ea-5fb8-a700-c6dd0ec2a92d")
+	)
+	(text "RAILS (power symbols, not drawn as lines)"
+		(exclude_from_sim no)
+		(at 302.26 205.74 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "949e3a2e-1e79-5676-8e3e-2dd7e7bce170")
+	)
+	(text "4. 42 signal nets and 8 rails cross sheet boundaries. Captions, counts and tables\n   on this page are generated from the netlist. An arrow points from the sheet that\n   drives the nets; two heads = driven from both sides."
+		(exclude_from_sim no)
+		(at 22.86 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "97269038-80cc-5d31-a7fa-493a13370f3f")
+	)
+	(text "page 6"
+		(exclude_from_sim no)
+		(at 220.98 208.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right top)
+		)
+		(uuid "9b0cd500-7386-5feb-84fa-7b71d73b94df")
+	)
+	(text "page 5"
+		(exclude_from_sim no)
+		(at 220.98 35.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right top)
+		)
+		(uuid "9c8a64d5-8e3a-5205-a7fc-61ef4b1418f7")
+	)
+	(text "40 nets, all local"
+		(exclude_from_sim no)
+		(at 160.02 175.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "a2030f8a-ee74-50c4-90e2-1118243918f3")
+	)
+	(text "U8A  bank 0: clock in, MCU link, LED, button\nU8L  bank 0: RF-module ADC data and status\nU8C  bank 2: FT2232H 245 FIFO\nU8F  bank 7 (+2V5_IO7): SPI to the RF module\nU8K  banks 6, 3: expansion header J6\nJ6 2x20, SW1, DS1, TP6, TP7"
+		(exclude_from_sim no)
+		(at 160.02 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "a8248bff-0c50-542d-ae5e-b815350b1b5c")
+	)
+	(text "page 3"
+		(exclude_from_sim no)
+		(at 381 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right top)
+		)
+		(uuid "a82a1001-3936-5a60-8bd5-89928f13ba4e")
+	)
+	(text "MCU_SPI_MISO (1)"
+		(exclude_from_sim no)
+		(at 236.22 92.71 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "aa52e73a-1785-5721-b5b9-2fc7c4a63947")
+	)
+	(text "J1 USB-C to the host with D2 ESD\nU7 FT2232HL: 245 sync FIFO on channel A\nU6 configuration EEPROM, Y1 12 MHz crystal"
+		(exclude_from_sim no)
+		(at 302.26 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "acded4e2-3641-58ed-a82f-07de5ee16211")
+	)
+	(text "FB1 from +3V3_FT\nFB2 from +3V3_FT\nU3 buck from +5V_SW\nFB6 from +3V3_DIG\nFB5 from +3V3_DIG"
+		(exclude_from_sim no)
+		(at 320.04 219.71 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "b749c2e8-880c-577d-b578-82e5a9beeebe")
+	)
+	(text "SPI_CS_N SPI_SCLK SPI_SDATA (3)"
+		(exclude_from_sim no)
+		(at 88.9 140.97 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bd3aac42-2685-59af-9ff3-c8ba74646452")
+	)
+	(text "EXP_PA0..PA3 EXP_PB4..PB7 EXP_PB10 EXP_PB11:\nJ6 pins 29 - 40 <-> U11 (10)"
+		(exclude_from_sim no)
+		(at 236.22 105.41 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c002ecb9-6dbb-5526-b1aa-59b1e7e62159")
+	)
+	(text "FT_PWREN_N (1)"
+		(exclude_from_sim no)
+		(at 342.9 163.83 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c299de56-a50b-5a50-b0c6-6506ba778a97")
+	)
+	(text "6. Active-low nets end in _N; PROGRAMN_N and INITN_N add it to the ball name.\n   MCU_SPI_NSS and MCU_NRST keep the STM32 pin names. FD0..FD7 carry no FT_ prefix.\n   USB_DM / USB_DP are the STM32's USB pair (p.9), not the FT2232H's."
+		(exclude_from_sim no)
+		(at 22.86 62.23 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "c77fe3c3-05ad-56a0-8d8a-b463db49740e")
+	)
+	(text "made by\nJ1 VBUS (USB host)\nbehind F1, TP1\nQ1 switch, after enumeration\nU5 LDO, on with VBUS"
+		(exclude_from_sim no)
+		(at 320.04 209.55 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "cd318a1e-294b-509c-876e-091faab166fe")
+	)
+	(text "page 4"
+		(exclude_from_sim no)
+		(at 220.98 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right top)
+		)
+		(uuid "d0669e13-3b7a-5789-bd0b-7153bdb23783")
+	)
+	(text "U8J: supply and ground balls, decoupling\nC32 - C57, C80 - C83, filters FB3, FB4, TP15, TP16\nno signal net leaves this page"
+		(exclude_from_sim no)
+		(at 160.02 208.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "d2f93234-1c42-583b-82f4-058448264194")
+	)
+	(text "Sheets are joined by global labels; there are no sheet pins and no wires on this page.\n[n] after a global label: the net continues on page n. [] = the net stays on its page."
+		(exclude_from_sim no)
+		(at 20.32 20.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "d7a0c1be-e71f-56f1-887e-3464c9e5707a")
+	)
+	(text "U8B, U8D, U8E: banks 1, 3, 6\nU10 SDRAM W9825G6KB-6, R49 on SDRAM_CLK"
+		(exclude_from_sim no)
+		(at 160.02 170.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "d9d98d29-1a49-5b6b-a6d5-593d0f1f3072")
+	)
+	(text "FD0..FD7 (8)"
+		(exclude_from_sim no)
+		(at 236.22 123.19 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dc4573ae-14db-5e3c-855c-74b5ed0afe42")
+	)
+	(text "1. Contract with the RF module: hardware/INTERFACE.md rev A."
+		(exclude_from_sim no)
+		(at 22.86 36.83 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "ec28058b-8473-5ed0-ba38-401ec8e97821")
+	)
+	(text "-"
+		(exclude_from_sim no)
+		(at 320.04 240.03 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "f0b489f0-de7b-57cb-958b-639c26f27e5e")
+	)
+	(text "ADC_I0 ADC_I1 ADC_Q0 ADC_Q1 ANTFLAG\nCLKOUT_19M2 PLL_LD (7)"
+		(exclude_from_sim no)
+		(at 88.9 125.73 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f18e67d3-5bac-5592-abcd-1d73ed15baa1")
+	)
+	(text "Board only, no symbol: HM1 - HM4 (M2 standoff holes for the RF module)\nand two fiducials on the bottom side."
+		(exclude_from_sim no)
+		(at 22.86 223.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "f5c1fbc2-59b3-565a-b9ac-87da0657cbd8")
+	)
+	(text "page 9"
+		(exclude_from_sim no)
+		(at 381 78.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right top)
+		)
+		(uuid "f901bfa1-1f46-5895-bc74-fef753e7e4f7")
+	)
+	(text "GLONASS L1OF receiver - carrier (FPGA main board): block diagram"
+		(exclude_from_sim no)
+		(at 20.32 15.24 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "fc871826-74f7-5fdf-b1f3-ccb331f5ae2c")
+	)
+	(polyline
+		(pts
+			(xy 340.36 157.48) (xy 340.36 170.18)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "01d04b2c-e530-55a3-bf79-5fc2e8ea1731")
+	)
+	(polyline
+		(pts
+			(xy 83.82 127) (xy 157.48 127)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "427768c2-c2a4-51ab-bd37-67a938a35894")
+	)
+	(polyline
+		(pts
+			(xy 223.52 124.46) (xy 299.72 124.46)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "4c035b8c-1077-5ee7-917a-ce3f0a32f688")
+	)
+	(polyline
+		(pts
+			(xy 299.72 93.98) (xy 223.52 93.98)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "563a4981-1d20-5cac-9f42-dc248482b880")
+	)
+	(polyline
+		(pts
+			(xy 223.52 83.82) (xy 299.72 83.82)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "9a1a1c9a-67b8-5d19-adfd-001484620d55")
+	)
+	(polyline
+		(pts
+			(xy 157.48 142.24) (xy 83.82 142.24)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "a9ddd662-b6d9-5478-850d-002696c2dab2")
+	)
+	(polyline
+		(pts
+			(xy 299.72 134.62) (xy 223.52 134.62)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "bf06adc4-10bf-5ade-8d36-53831dda9c20")
+	)
+	(polyline
+		(pts
+			(xy 223.52 149.86) (xy 299.72 149.86)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "e0fff92f-cc55-533d-8e34-b0cfa5d492aa")
+	)
+	(polyline
+		(pts
+			(xy 223.52 106.68) (xy 299.72 106.68)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "fdcea914-6fc1-51c9-bb04-144a65dab5a7")
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 30.48 215.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "303a2643-2d22-448c-a658-7c3a80624de3")
+		(property "Reference" "H1"
+			(at 30.48 212.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M2.5"
+			(at 30.48 219.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
+			(at 30.48 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 30.48 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 30.48 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MFR" "-"
+			(at 30.48 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "- (PCB feature)"
+			(at 30.48 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "glonass_carrier"
+				(path "/dfe1f610-570b-4540-9c84-7a203201bead"
+					(reference "H1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 55.88 215.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "43662941-b09a-4d02-8d34-e96a30c7ea25")
+		(property "Reference" "H3"
+			(at 55.88 212.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M2.5"
+			(at 55.88 219.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
+			(at 55.88 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 55.88 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 55.88 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MFR" "-"
+			(at 55.88 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "- (PCB feature)"
+			(at 55.88 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "glonass_carrier"
+				(path "/dfe1f610-570b-4540-9c84-7a203201bead"
+					(reference "H3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 43.18 215.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6a13ed96-298b-489b-8812-03508a64f292")
+		(property "Reference" "H2"
+			(at 43.18 212.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M2.5"
+			(at 43.18 219.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
+			(at 43.18 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 43.18 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 43.18 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MFR" "-"
+			(at 43.18 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "- (PCB feature)"
+			(at 43.18 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "glonass_carrier"
+				(path "/dfe1f610-570b-4540-9c84-7a203201bead"
+					(reference "H2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:Fiducial")
+		(at 109.22 215.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b2ddf4fa-d2cc-4edf-ab68-46dc66a82cbb")
+		(property "Reference" "FID3"
+			(at 109.22 212.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "FID"
+			(at 109.22 219.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fiducial:Fiducial_1mm_Mask2mm"
+			(at 109.22 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 109.22 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 109.22 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MFR" "-"
+			(at 109.22 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "- (PCB feature)"
+			(at 109.22 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "glonass_carrier"
+				(path "/dfe1f610-570b-4540-9c84-7a203201bead"
+					(reference "FID3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:Fiducial")
+		(at 83.82 215.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c4c08bf8-f918-4f5d-9970-4e7077995f7d")
+		(property "Reference" "FID1"
+			(at 83.82 212.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "FID"
+			(at 83.82 219.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fiducial:Fiducial_1mm_Mask2mm"
+			(at 83.82 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 83.82 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 83.82 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MFR" "-"
+			(at 83.82 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "- (PCB feature)"
+			(at 83.82 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "glonass_carrier"
+				(path "/dfe1f610-570b-4540-9c84-7a203201bead"
+					(reference "FID1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 68.58 215.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d4afa681-6184-430c-9904-7277416f17d6")
+		(property "Reference" "H4"
+			(at 68.58 212.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M2.5"
+			(at 68.58 219.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
+			(at 68.58 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 68.58 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 68.58 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MFR" "-"
+			(at 68.58 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "- (PCB feature)"
+			(at 68.58 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "glonass_carrier"
+				(path "/dfe1f610-570b-4540-9c84-7a203201bead"
+					(reference "H4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:Fiducial")
+		(at 96.52 215.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "db97fbea-121f-4f27-a093-b495ae650dbf")
+		(property "Reference" "FID2"
+			(at 96.52 212.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "FID"
+			(at 96.52 219.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fiducial:Fiducial_1mm_Mask2mm"
+			(at 96.52 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 96.52 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 96.52 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MFR" "-"
+			(at 96.52 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "- (PCB feature)"
+			(at 96.52 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "glonass_carrier"
+				(path "/dfe1f610-570b-4540-9c84-7a203201bead"
+					(reference "FID2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(sheet
+		(at 157.48 73.66)
+		(size 66.04 81.28)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "3cd75ddc-e34b-430f-b058-9ca47544dae2")
+		(property "Sheetname" "FPGA_IO"
+			(at 157.48 72.9484 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "fpga_io.kicad_sch"
+			(at 157.48 155.5246 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "glonass_carrier"
+				(path "/dfe1f610-570b-4540-9c84-7a203201bead"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 157.48 33.02)
+		(size 66.04 27.94)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "4c29dbb5-d0ee-48d3-8f97-558483e64ecd")
+		(property "Sheetname" "FPGA_CONFIG"
+			(at 157.48 32.3084 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "fpga_config.kicad_sch"
+			(at 157.48 61.5446 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "glonass_carrier"
+				(path "/dfe1f610-570b-4540-9c84-7a203201bead"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 157.48 167.64)
+		(size 66.04 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "4cdd595e-180d-4370-99b3-77c0e37bd67d")
+		(property "Sheetname" "SDRAM"
+			(at 157.48 166.9284 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sdram.kicad_sch"
+			(at 157.48 193.6246 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "glonass_carrier"
+				(path "/dfe1f610-570b-4540-9c84-7a203201bead"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 20.32 119.38)
+		(size 63.5 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "4eb32698-d8a0-4136-8058-41ffb3594bd0")
+		(property "Sheetname" "RF_INTERFACE"
+			(at 20.32 118.6684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "rf_interface.kicad_sch"
+			(at 20.32 150.4446 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "glonass_carrier"
+				(path "/dfe1f610-570b-4540-9c84-7a203201bead"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 299.72 170.18)
+		(size 83.82 27.94)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "5d650c7b-c554-40b5-8c0f-d6c57c1aa0d1")
+		(property "Sheetname" "POWER"
+			(at 299.72 169.4684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 299.72 198.7046 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "glonass_carrier"
+				(path "/dfe1f610-570b-4540-9c84-7a203201bead"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 299.72 119.38)
+		(size 83.82 38.1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "683b4eea-53b8-4950-a1da-749cf7acbe40")
+		(property "Sheetname" "USB_FT2232H"
+			(at 299.72 118.6684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "usb_ft2232h.kicad_sch"
+			(at 299.72 158.0646 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "glonass_carrier"
+				(path "/dfe1f610-570b-4540-9c84-7a203201bead"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 299.72 76.2)
+		(size 83.82 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "a04090b6-b88b-43cc-b8ac-e54564678614")
+		(property "Sheetname" "MCU"
+			(at 299.72 75.4884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu_pvt.kicad_sch"
+			(at 299.72 112.3446 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "glonass_carrier"
+				(path "/dfe1f610-570b-4540-9c84-7a203201bead"
+					(page "9")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 157.48 205.74)
+		(size 66.04 15.24)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "add684e4-0d2a-4657-87c6-8ee51c2c601e")
+		(property "Sheetname" "FPGA_POWER"
+			(at 157.48 205.0284 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "fpga_power.kicad_sch"
+			(at 157.48 221.5646 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "glonass_carrier"
+				(path "/dfe1f610-570b-4540-9c84-7a203201bead"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

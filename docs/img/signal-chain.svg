@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 640" width="1180" height="640" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img">
+  <title>From antenna to position</title>
+  <desc>The antenna feeds the RF module, which hands 2-bit samples and a clock to the FPGA. In the FPGA a sample hub feeds a capture buffer and the correlators; firmware on a soft CPU searches, tracks and reads the satellites' data. The STM32 microcontroller solves for position and time and tells a PC or Raspberry Pi over USB. A PPS generator in the FPGA drives a one-pulse-per-second pin.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474f"/></marker>
+  </defs>
+  <rect width="1180" height="640" fill="#ffffff"/>
+  <text x="590" y="32" text-anchor="middle" font-size="22" font-weight="600" fill="#263238">From antenna to position</text>
+
+  <!-- antenna -->
+  <rect x="24" y="120" width="130" height="92" rx="8" fill="#eceff1" stroke="#607d8b" stroke-width="1.5"/>
+  <text x="89" y="154" text-anchor="middle" font-size="16" font-weight="600" fill="#263238">Antenna</text>
+  <text x="89" y="176" text-anchor="middle" font-size="13" fill="#455a64">active, L1 band</text>
+  <text x="89" y="194" text-anchor="middle" font-size="13" fill="#455a64">1598-1606 MHz</text>
+
+  <!-- RF module -->
+  <rect x="196" y="100" width="170" height="132" rx="8" fill="#e8f5e9" stroke="#43a047" stroke-width="1.5"/>
+  <text x="281" y="130" text-anchor="middle" font-size="16" font-weight="600" fill="#1b5e20">RF module</text>
+  <text x="281" y="152" text-anchor="middle" font-size="13" fill="#2e7d32">MAX2769B</text>
+  <text x="281" y="174" text-anchor="middle" font-size="13" fill="#2e7d32">radio to 2-bit numbers</text>
+  <text x="281" y="194" text-anchor="middle" font-size="13" fill="#2e7d32">I and Q at 19.2 MSPS</text>
+  <text x="281" y="214" text-anchor="middle" font-size="13" fill="#2e7d32">+ 19.2 MHz clock</text>
+
+  <!-- FPGA outer -->
+  <rect x="408" y="62" width="748" height="350" rx="10" fill="#f5f7fb" stroke="#3949ab" stroke-width="1.5"/>
+  <text x="426" y="88" font-size="16" font-weight="600" fill="#1a237e">FPGA (Lattice ECP5)</text>
+
+  <!-- gateware -->
+  <rect x="426" y="102" width="176" height="130" rx="8" fill="#e8eaf6" stroke="#5c6bc0"/>
+  <text x="514" y="130" text-anchor="middle" font-size="15" font-weight="600" fill="#1a237e">Sample hub</text>
+  <text x="514" y="152" text-anchor="middle" font-size="13" fill="#283593">one stream and</text>
+  <text x="514" y="172" text-anchor="middle" font-size="13" fill="#283593">one sample counter</text>
+  <text x="514" y="192" text-anchor="middle" font-size="13" fill="#283593">for everything</text>
+
+  <rect x="644" y="102" width="222" height="58" rx="8" fill="#e8eaf6" stroke="#5c6bc0"/>
+  <text x="755" y="126" text-anchor="middle" font-size="15" font-weight="600" fill="#1a237e">Capture buffer</text>
+  <text x="755" y="147" text-anchor="middle" font-size="13" fill="#283593">a 3.41 ms snapshot for the search</text>
+
+  <rect x="644" y="174" width="222" height="58" rx="8" fill="#e8eaf6" stroke="#5c6bc0"/>
+  <text x="755" y="198" text-anchor="middle" font-size="15" font-weight="600" fill="#1a237e">Correlators</text>
+  <text x="755" y="219" text-anchor="middle" font-size="13" fill="#283593">10 channels at 96 MHz, 8 in use</text>
+
+  <rect x="908" y="102" width="228" height="130" rx="8" fill="#e8eaf6" stroke="#5c6bc0"/>
+  <text x="1022" y="130" text-anchor="middle" font-size="15" font-weight="600" fill="#1a237e">PPS generator</text>
+  <text x="1022" y="152" text-anchor="middle" font-size="13" fill="#283593">a pulse exactly on the</text>
+  <text x="1022" y="172" text-anchor="middle" font-size="13" fill="#283593">UTC second, armed by</text>
+  <text x="1022" y="192" text-anchor="middle" font-size="13" fill="#283593">the firmware</text>
+
+  <!-- firmware on the FPGA's CPU -->
+  <rect x="426" y="262" width="710" height="132" rx="8" fill="#fff8e1" stroke="#f9a825"/>
+  <text x="781" y="384" text-anchor="middle" font-size="15" font-weight="600" fill="#e65100">Firmware on a VexRiscv soft CPU, 48 MHz, inside the FPGA</text>
+  <g font-size="12.5" text-anchor="middle">
+    <rect x="442" y="274" width="210" height="84" rx="6" fill="#ffffff" stroke="#f9a825"/>
+    <text x="547" y="298" font-size="13.5" font-weight="600" fill="#bf360c">1. Search</text><text x="547" y="320" fill="#5d4037">which satellites?</text><text x="547" y="338" fill="#5d4037">how far off?</text>
+    <rect x="676" y="274" width="210" height="84" rx="6" fill="#ffffff" stroke="#f9a825"/>
+    <text x="781" y="298" font-size="13.5" font-weight="600" fill="#bf360c">2. Track</text><text x="781" y="320" fill="#5d4037">stay locked,</text><text x="781" y="338" fill="#5d4037">1000 times a second</text>
+    <rect x="910" y="274" width="210" height="84" rx="6" fill="#ffffff" stroke="#f9a825"/>
+    <text x="1015" y="298" font-size="13.5" font-weight="600" fill="#bf360c">3. Read</text><text x="1015" y="320" fill="#5d4037">orbit and clock data, 50 bit/s,</text><text x="1015" y="338" fill="#5d4037">and measure each range</text>
+  </g>
+
+  <!-- STM32 -->
+  <rect x="408" y="448" width="440" height="150" rx="10" fill="#e0f2f1" stroke="#00897b" stroke-width="1.5"/>
+  <text x="426" y="474" font-size="16" font-weight="600" fill="#004d40">STM32 microcontroller</text>
+  <g font-size="12.5" text-anchor="middle">
+    <rect x="426" y="488" width="196" height="92" rx="6" fill="#ffffff" stroke="#00897b"/>
+    <text x="524" y="512" font-size="13.5" font-weight="600" fill="#00695c">4. Solve</text><text x="524" y="534" fill="#37474f">position and time,</text><text x="524" y="552" fill="#37474f">once a second</text>
+    <rect x="636" y="488" width="196" height="92" rx="6" fill="#ffffff" stroke="#00897b"/>
+    <text x="734" y="512" font-size="13.5" font-weight="600" fill="#00695c">5. Tell</text><text x="734" y="534" fill="#37474f">NMEA sentences</text><text x="734" y="552" fill="#37474f">on a USB serial port</text>
+  </g>
+
+  <!-- arrows, signal path -->
+  <path d="M154 166H194" stroke="#37474f" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M366 166H424" stroke="#37474f" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M602 131H642" stroke="#37474f" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M602 203H642" stroke="#37474f" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M672 160C672 168 640 170 620 172C560 180 520 240 505 272" fill="none" stroke="#37474f" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M781 232V272" stroke="#37474f" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M1022 274V234" stroke="#37474f" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M652 316H674" stroke="#37474f" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M886 316H908" stroke="#37474f" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M500 394V446" stroke="#37474f" stroke-width="2" marker-end="url(#a)"/>
+  <text x="514" y="435" font-size="12.5" fill="#455a64">measurements and orbit data, on a 12 MHz SPI link</text>
+  <path d="M622 534H634" stroke="#37474f" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <!-- outputs -->
+  <path d="M848 514H888" stroke="#37474f" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="890" y="478" width="266" height="72" rx="8" fill="#eceff1" stroke="#607d8b" stroke-width="1.5"/>
+  <text x="1023" y="506" text-anchor="middle" font-size="15" font-weight="600" fill="#263238">PC or Raspberry Pi</text>
+  <text x="1023" y="528" text-anchor="middle" font-size="13" fill="#455a64">a USB serial port: map, logs, tools</text>
+
+  <path d="M1136 168H1168V597H1158" fill="none" stroke="#37474f" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="890" y="566" width="266" height="62" rx="8" fill="#eceff1" stroke="#607d8b" stroke-width="1.5"/>
+  <text x="1023" y="592" text-anchor="middle" font-size="15" font-weight="600" fill="#263238">PPS pin</text>
+  <text x="1023" y="612" text-anchor="middle" font-size="13" fill="#455a64">one pulse per second, to a clock</text>
+
+  <text x="28" y="490" font-size="14" font-weight="600" fill="#263238">Test without any radio</text>
+  <text x="28" y="512" font-size="13" fill="#455a64">A virtual front end in the FPGA replaces the</text>
+  <text x="28" y="530" font-size="13" fill="#455a64">RF module and plays a simulated sky into</text>
+  <text x="28" y="548" font-size="13" fill="#455a64">the sample hub. The same firmware runs on it.</text>
+</svg>

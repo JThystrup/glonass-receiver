@@ -1,0 +1,157 @@
+(footprint "TTM_C1517J5003AHF"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "TTM (Anaren) Xinger C1517J5003AHF, 0805 3 dB 90-degree hybrid, 1500-1700 MHz. Land pattern from the data sheet (rev F, p.5): 0.35 x 0.33 mm pads, 0.65 mm pitch, 0.99 mm row pitch, 0.05 mm mask clearance. Top view: pin 1 top-right, 3 top-left, 4 bottom-left, 6 bottom-right, 2 / 5 ground")
+	(property "Reference" "REF**"
+		(at 0 -1.4 0)
+		(layer "F.SilkS")
+		(uuid "95f9e15a-f0e0-46d1-bd9e-b978098810cf")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.08)
+			)
+		)
+	)
+	(property "Value" "C1517J5003AHF"
+		(at 0 1.4 0)
+		(layer "F.Fab")
+		(uuid "df9e9394-b944-468d-ad79-4098c61381c6")
+		(effects
+			(font
+				(size 0.3 0.3)
+				(thickness 0.05)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5add53a0-fa7c-487a-8ca5-b5cf5ac7c954")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "474928a2-43ef-454b-b4ba-f4d50dd9f369")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_circle
+		(center 1.25 -0.85)
+		(end 1.4 -0.85)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "fb4ebdce-bd94-4079-9b0b-4d1618055a03")
+	)
+	(fp_rect
+		(start -1.27 -0.9)
+		(end 1.27 0.9)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "0e229f26-9f29-485f-a2eb-42b9b2c7e113")
+	)
+	(fp_rect
+		(start -1.02 -0.645)
+		(end 1.02 0.645)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "86b4536e-51b2-402a-8571-91b3558fc7ed")
+	)
+	(fp_circle
+		(center 0.75 0)
+		(end 0.85 0)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "65387dcf-b615-4957-9442-6308b55254e4")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "4953daa0-e33c-49d6-b2ba-b23c059c03a9")
+		(effects
+			(font
+				(size 0.3 0.3)
+				(thickness 0.05)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at 0.65 -0.495)
+		(size 0.35 0.33)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.05)
+		(thermal_bridge_angle 45)
+		(uuid "ea9cf0e8-a4c4-4372-8a0d-4b5558f4f4ce")
+	)
+	(pad "2" smd rect
+		(at 0 -0.495)
+		(size 0.35 0.33)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.05)
+		(thermal_bridge_angle 45)
+		(uuid "1848f70c-d6c5-49cf-a280-3652432eb027")
+	)
+	(pad "3" smd rect
+		(at -0.65 -0.495)
+		(size 0.35 0.33)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.05)
+		(thermal_bridge_angle 45)
+		(uuid "3604cd44-d91a-4686-8770-abff0fd1cf39")
+	)
+	(pad "4" smd rect
+		(at -0.65 0.495)
+		(size 0.35 0.33)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.05)
+		(thermal_bridge_angle 45)
+		(uuid "5658c18c-12fa-4e75-8cc6-eaefacd1a408")
+	)
+	(pad "5" smd rect
+		(at 0 0.495)
+		(size 0.35 0.33)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.05)
+		(thermal_bridge_angle 45)
+		(uuid "66bcb51f-08d0-4fef-b894-9986e231586e")
+	)
+	(pad "6" smd rect
+		(at 0.65 0.495)
+		(size 0.35 0.33)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.05)
+		(thermal_bridge_angle 45)
+		(uuid "8bb3841e-de77-42a5-a651-d1e9d82a01dd")
+	)
+	(embedded_fonts no)
+)

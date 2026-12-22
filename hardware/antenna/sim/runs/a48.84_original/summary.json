@@ -1,0 +1,47 @@
+{
+  "params": {
+    "a": 48.84,
+    "d": 7.35,
+    "h": 1.524,
+    "dk": 3.66,
+    "df": 0.0037,
+    "gnd": 100.0,
+    "hybrid": "typical",
+    "radome": 0.0,
+    "radome_t": 2.0,
+    "radome_er": 3.0,
+    "mesh_fine": 0.5,
+    "nrts": 200000,
+    "end_criteria": 1e-05,
+    "tag": "nominal",
+    "show": false,
+    "sweep": null,
+    "selftest": false
+  },
+  "patch_s11_min_MHz": 1572.0,
+  "patch_s22_min_MHz": 1572.0,
+  "patch_s21_db_at_f0": -41.01362631320278,
+  "patch_z11_at_f0": [
+    5.768858971435201,
+    -1.7466758988957305
+  ],
+  "patch_z22_at_f0": [
+    5.768860119619203,
+    -1.7466765979625491
+  ],
+  "lna_s11_db_at_f0": -28.210618915595603,
+  "lna_s11_db_worst_in_band": -26.50095842530137,
+  "ar_db_at_f0": 1.4401045828497412,
+  "ar_db_max_in_band": 1.5033623758345676,
+  "f_ar_min_MHz": 1572.5,
+  "realised_rhcp_gain_dBic_at_f0": 0.5711673011593237,
+  "realised_rhcp_gain_dBic_min_in_band": -0.12967452029933846,
+  "rhcp_over_lhcp_db_min_in_band": 21.277258318904714,
+  "realised_rhcp_gain_dBic_at_gps_l1": 4.940561827550542,
+  "gps_l1_rejection_dB": -4.369394526391218,
+  "sense": "RHCP",
+  "swapped_feeds_rhcp_over_lhcp_db": -21.64886862240256,
+  "rad_eff": 0.7120093467148128,
+  "tot_eff": 0.23290191304154076,
+  "directivity_dbi": 6.929046484611652
+}

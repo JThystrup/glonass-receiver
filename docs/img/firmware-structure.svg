@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 908" width="980" height="908" role="img" aria-labelledby="t d">
+<title id="t">Structure of the receiver firmware</title>
+<desc id="d">Three columns for the FPGA: the hardware the receiver firmware talks to, the 1 kHz interrupt side that runs from block RAM, and the main loop. Records flow from the correlator to the interrupt side, closed blocks and navigation strings to the main loop. Below them the link to the STM32 carries two channels: the console stream to the USB serial port, and the epoch's measurements to the position engine on the STM32, whose position sentences join the console stream on the way to the PC.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="980" height="908" fill="#ffffff"/>
+<text x="145.0" y="34" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1b1b1b">FPGA hardware</text>
+<rect x="12" y="46" width="266" height="554" rx="10" fill="#ffffff" stroke="#777777" stroke-width="1.1" stroke-dasharray="6 4"/>
+<text x="490.0" y="34" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1b1b1b">FPGA CPU: interrupts (block RAM)</text>
+<rect x="357" y="46" width="266" height="554" rx="10" fill="#ffffff" stroke="#777777" stroke-width="1.1" stroke-dasharray="6 4"/>
+<text x="835.0" y="34" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1b1b1b">FPGA CPU: main loop (gnss_poll)</text>
+<rect x="702" y="46" width="266" height="554" rx="10" fill="#ffffff" stroke="#777777" stroke-width="1.1" stroke-dasharray="6 4"/>
+<rect x="20" y="64" width="250" height="68" rx="8" fill="#f2f2f2" stroke="#6b6b6b" stroke-width="1.6"/>
+<text x="145.0" y="95.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">Sample hub</text>
+<text x="145.0" y="116.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">19.2 MHz samples, 48-bit counter</text>
+<rect x="20" y="154" width="250" height="68" rx="8" fill="#f2f2f2" stroke="#6b6b6b" stroke-width="1.6"/>
+<text x="145.0" y="185.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">Correlator</text>
+<text x="145.0" y="206.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">one 1 ms record per channel</text>
+<rect x="20" y="244" width="250" height="68" rx="8" fill="#f2f2f2" stroke="#6b6b6b" stroke-width="1.6"/>
+<text x="145.0" y="275.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">PPS core</text>
+<text x="145.0" y="296.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">pulse at a target sample</text>
+<rect x="20" y="334" width="250" height="68" rx="8" fill="#f2f2f2" stroke="#6b6b6b" stroke-width="1.6"/>
+<text x="145.0" y="365.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">MAX2769B SPI master</text>
+<text x="145.0" y="386.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">front-end configuration words</text>
+<rect x="20" y="424" width="250" height="68" rx="8" fill="#f2f2f2" stroke="#6b6b6b" stroke-width="1.6"/>
+<text x="145.0" y="455.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">Capture buffer</text>
+<text x="145.0" y="476.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">snapshots for the searches</text>
+<rect x="365" y="64" width="250" height="68" rx="8" fill="#fdf0e1" stroke="#b3641a" stroke-width="1.6"/>
+<text x="490.0" y="95.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">1 kHz tick</text>
+<text x="490.0" y="116.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">gnss_isr_tick; status LED, CPU load</text>
+<rect x="365" y="154" width="250" height="68" rx="8" fill="#fdf0e1" stroke="#b3641a" stroke-width="1.6"/>
+<text x="490.0" y="185.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">Correlator service</text>
+<text x="490.0" y="206.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">tracking loops, NCO commit</text>
+<rect x="365" y="424" width="250" height="68" rx="8" fill="#fdf0e1" stroke="#b3641a" stroke-width="1.6"/>
+<text x="490.0" y="455.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">UART ring drain / RX</text>
+<text x="490.0" y="476.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">RX ring in; the PARK frame acts here</text>
+<rect x="365" y="514" width="250" height="68" rx="8" fill="#fdf0e1" stroke="#b3641a" stroke-width="1.6"/>
+<text x="490.0" y="545.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">Blocks and strings</text>
+<text x="490.0" y="566.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">1 s fit blocks, string queue</text>
+<rect x="710" y="64" width="250" height="68" rx="8" fill="#e8f4ec" stroke="#2f7a45" stroke-width="1.6"/>
+<text x="835.0" y="95.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">Host protocol</text>
+<text x="835.0" y="116.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">proto_poll: frames in, replies out</text>
+<rect x="710" y="154" width="250" height="68" rx="8" fill="#e8f4ec" stroke="#2f7a45" stroke-width="1.6"/>
+<text x="835.0" y="185.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">Mode machine</text>
+<text x="835.0" y="206.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">search, hand-off, background search</text>
+<rect x="710" y="244" width="250" height="68" rx="8" fill="#e8f4ec" stroke="#2f7a45" stroke-width="1.6"/>
+<text x="835.0" y="275.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">PPS scheduler</text>
+<text x="835.0" y="296.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">timing_poll arms the next edge</text>
+<rect x="710" y="334" width="250" height="68" rx="8" fill="#e8f4ec" stroke="#2f7a45" stroke-width="1.6"/>
+<text x="835.0" y="365.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">Front-end watch</text>
+<text x="835.0" y="386.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">clock watch, configuration resend</text>
+<rect x="710" y="424" width="250" height="68" rx="8" fill="#e8f4ec" stroke="#2f7a45" stroke-width="1.6"/>
+<text x="835.0" y="455.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">Status output</text>
+<text x="835.0" y="476.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">$PGLNS lines into the TX ring</text>
+<rect x="710" y="514" width="250" height="68" rx="8" fill="#e8f4ec" stroke="#2f7a45" stroke-width="1.6"/>
+<text x="835.0" y="545.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">Strings and the 1 Hz epoch</text>
+<text x="835.0" y="566.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">ephemeris, measurements, clock filter</text>
+<polyline points="145,132 145,154" fill="none" stroke="#444444" stroke-width="1.6" marker-end="url(#ah)"/>
+<polyline points="270,188.0 365,188.0" fill="none" stroke="#444444" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="290.46" y="169.5" width="53.08" height="16.5" fill="#ffffff"/>
+<text x="317" y="181.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#555555" font-style="italic">records</text>
+<polyline points="710,278.0 270,278.0" fill="none" stroke="#444444" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="370.08" y="259.5" width="239.84" height="16.5" fill="#ffffff"/>
+<text x="490" y="271.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#555555" font-style="italic">arm the next edge, switch the output</text>
+<polyline points="710,368.0 270,368.0" fill="none" stroke="#444444" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="395.84" y="349.5" width="188.32" height="16.5" fill="#ffffff"/>
+<text x="490" y="361.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#555555" font-style="italic">send the configuration again</text>
+<polyline points="710,458.0 615,458.0" fill="none" stroke="#444444" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="635.46" y="439.5" width="53.08" height="16.5" fill="#ffffff"/>
+<text x="662" y="451.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#555555" font-style="italic">TX ring</text>
+<polyline points="365,458.0 317,458.0 317,640" fill="none" stroke="#444444" stroke-width="1.6" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="325" y="625.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#555555" font-style="italic">console bytes</text>
+<polyline points="615,548.0 710,548.0" fill="none" stroke="#444444" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="662" y="541.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#555555" font-style="italic">blocks, strings</text>
+<polyline points="835,582 835,640" fill="none" stroke="#444444" stroke-width="1.6" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="845" y="625.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#555555" font-style="italic">engine messages</text>
+<rect x="12" y="640" width="956" height="60" rx="8" fill="#f2f2f2" stroke="#6b6b6b" stroke-width="1.6"/>
+<text x="490.0" y="665.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">STM32 link: the SoC's serial port, carried in 64-byte SPI frames</text>
+<text x="317.0" y="686.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">console channel: text and binary frames, both ways</text>
+<text x="760.0" y="686.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">engine channel: one exchange per epoch</text>
+<text x="662.0" y="734" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1b1b1b">STM32 (firmware/stm32)</text>
+<rect x="357" y="746" width="611" height="104" rx="10" fill="#ffffff" stroke="#777777" stroke-width="1.1" stroke-dasharray="6 4"/>
+<rect x="365" y="764" width="250" height="68" rx="8" fill="#eaf1fb" stroke="#3b5b92" stroke-width="1.6"/>
+<text x="490.0" y="795.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">USB serial port (J4)</text>
+<text x="490.0" y="816.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">both streams merged, never split</text>
+<rect x="710" y="764" width="250" height="68" rx="8" fill="#eaf1fb" stroke="#3b5b92" stroke-width="1.6"/>
+<text x="835.0" y="795.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">Position engine</text>
+<text x="835.0" y="816.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">snapshot solver, Kalman filter, NMEA</text>
+<rect x="20" y="764" width="250" height="68" rx="8" fill="#ffffff" stroke="#777777" stroke-width="1.6"/>
+<text x="145.0" y="795.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle" fill="#1b1b1b">PC or Raspberry Pi</text>
+<text x="145.0" y="816.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555555">NMEA viewer, host tools</text>
+<polyline points="490,700 490,764" fill="none" stroke="#444444" stroke-width="1.6" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="480" y="727.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="end" fill="#555555" font-style="italic">console</text>
+<polyline points="835,700 835,764" fill="none" stroke="#444444" stroke-width="1.6" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="845" y="727.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#555555" font-style="italic">engine</text>
+<polyline points="710,798.0 615,798.0" fill="none" stroke="#444444" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="662" y="791.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#555555" font-style="italic">sentences</text>
+<polyline points="365,798.0 270,798.0" fill="none" stroke="#444444" stroke-width="1.6" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="312" y="791.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#555555" font-style="italic">USB</text>
+<text x="20" y="876" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#555555">Arrows show data, not calls.  This is the primary image (ENGINE=mcu): the STM32 solves the position and writes the position sentences.</text>
+<text x="20" y="894" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#555555">On the two fallback images the position engine runs in the main loop (ENGINE=local) and the serial port is a UART on test points TP6 and TP7.</text>
+</svg>

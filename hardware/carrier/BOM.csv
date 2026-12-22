@@ -1,0 +1,74 @@
+﻿Item,Qty,Refs,Value,Package,MFR,MPN,DNP,Notes
+1,1,C1,22uF X5R 16V,C_1206_3216Metric,Samsung,CL31A226KOCLNNC,,
+2,52,"C2,C3,C15,C17,C19,C23-C33,C36-C41,C44,C46-C54,C61-C67,C70-C77,C80-C84",100nF X7R 16V,C_0402_1005Metric,Murata,GRM155R71C104KA88D,,
+3,7,"C4,C7,C55-C57,C60,C68",10uF X5R 16V,C_0805_2012Metric,Murata,GRM21BR61C106KE15L,,
+4,12,"C5,C6,C8-C10,C42,C43,C45,C58,C59,C69,C79",1uF X7R 16V,C_0603_1608Metric,Samsung,CL10B105KO8NNNC,,
+5,1,C11,10uF X5R 16V,C_0603_1608Metric,Samsung,CL10A106KO8NQNC,,
+6,1,C12,22uF X5R 6.3V,C_0603_1608Metric,Murata,GRM188R60J226MEA0D,,
+7,3,"C13,C14,C22",4.7uF X5R 16V,C_0603_1608Metric,Samsung,CL10A475KO8NNNC,,
+8,2,"C16,C18",10nF X7R 50V,C_0402_1005Metric,Murata,GRM155R71H103KA88D,,
+9,2,"C20,C21",27pF C0G 50V,C_0402_1005Metric,Murata,GRM1555C1H270JA01D,,Ordered as C3892269 GRM1555C1H270JA01J (same capacitor on the 330 mm reel).
+10,2,"C34,C35",4.7uF X5R 6.3V,C_0402_1005Metric,Murata,GRT155R60J475ME13D,,
+11,1,C78,4.7uF X5R 16V,C_0805_2012Metric,Samsung,CL21A475KOFNNNE,,
+12,1,D1,SMAJ6.0A,D_SMA,Littelfuse,SMAJ6.0A,,
+13,2,"D2,D3",82400152,SOT-666,Wurth Elektronik,82400152,,"Substitute for ST USBLC6-2P6 (C15999, not orderable at JLCPCB in October 2026), checked against the Wurth data sheet: same SOT pin map (1/6 = I/O1, 3/4 = I/O2, 2 GND, 5 VDD), channel 5 V, VDD 6 V, 2-2.5 pF, 8 kV contact. SOT-563 body on the board's SOT-666 pads (same 0.5 mm pitch and 1.6 mm span; toe fillet). LCSC C1975325, 1,021 orderable."
+14,2,"DS1,DS2",GREEN,LED_0603_1608Metric,Wurth Elektronik,150060VS75000,,
+15,1,F1,MF-NSMF110-2,Fuse_1206_3216Metric,Bourns,MF-NSMF110-2,,
+16,6,FB1-FB6,600R@100MHz,L_0603_1608Metric,Murata,BLM18KG601SN1D,,
+17,3,FID1-FID3,FID,Fiducial_1mm_Mask2mm,-,- (PCB feature),,
+18,4,H1-H4,M2.5,MountingHole_2.7mm_M2.5,-,- (PCB feature),,
+19,1,J1,USB-C FT2232H,USB_C_Receptacle_HRO_TYPE-C-31-M-12,HRO Electronics,TYPE-C-31-M-12,,"Same part as J4 (C165948); two Values by ECO B13, one line in the JLCPCB upload file."
+20,1,J2,JTAG,PinHeader_1x06_P2.54mm_Vertical,Wurth Elektronik,61300611121,,
+21,1,J3,RF MODULE,PinSocket_2x10_P1.27mm_Vertical_SMD,Samtec,FLE-110-01-G-DV,,"Ordered as C5640660 FLE-110-01-G-DV-TR (same socket on tape). Only 10 available (2026-10-13 21:42 PDT), 5 orderable on 2026-10-20: buy the 5 into My Parts Lib now before the assembly order (pay within one hour). JLCPCB places it by hand: order remark 'J3: centre on the pads, seat flat'. No -A (peg) codes."
+22,1,J4,USB-C MCU,USB_C_Receptacle_HRO_TYPE-C-31-M-12,HRO Electronics,TYPE-C-31-M-12,,"Same part as J1 (C165948); two Values by ECO B13, one line in the JLCPCB upload file."
+23,1,J5,ARM SWD 10-pin,PinHeader_2x05_P1.27mm_Vertical_SMD,Samtec,FTSH-105-01-L-DV-K,,
+24,1,J6,EXPANSION 2x20,PinHeader_2x20_P2.54mm_Vertical,Wurth Elektronik,61304021121,,
+25,2,"L1,L2",2.2uH 2A,L_1210_3225Metric,Murata,DFE322512F-2R2M=P2,,
+26,1,Q1,AO3401A,SOT-23,Alpha & Omega,AO3401A,,
+27,2,"Q2,Q3",2N7002,SOT-23,onsemi,2N7002LT1G,,
+28,9,"R1,R2,R4,R7,R8,R10,R59-R61",100k,R_0402_1005Metric,Yageo,RC0402FR-07100KL,,
+29,5,"R3,R6,R14,R35,R40",1k,R_0402_1005Metric,Yageo,RC0402FR-071KL,,
+30,15,"R5,R12,R20,R21,R26-R29,R31,R38,R39,R41,R42,R57,R62",10k,R_0402_1005Metric,Panasonic,ERJ-2RKF1002X,,"R62 (ECO B4): U7 pin 55 (SIWU#B) pull-up, placed on the board (top side at board (52.00, 18.21))."
+31,1,R9,22.1k,R_0402_1005Metric,Yageo,RC0402FR-0722K1L,,
+32,1,R11,120k,R_0402_1005Metric,Yageo,RC0402FR-07120KL,,
+33,1,R13,2.2k,R_0402_1005Metric,Vishay Dale,CRCW04022K20FKED,,"Same value as R48 / R50 (Yageo RC0402FR-072K2L): merging R13 into that line would save one feeder fee; not verified in this round, not changed."
+34,8,"R15,R36,R49,R51-R55",33R,R_0402_1005Metric,Yageo,RC0402FR-0733RL,,
+35,1,R16,12k,R_0402_1005Metric,Yageo,RC0402FR-0712KL,,
+36,4,"R17,R18,R56,R58",5.1k,R_0402_1005Metric,Yageo,RC0402FR-075K1L,,
+37,1,R19,33R,R_0402_1005Metric,Yageo,RC0402FR-0733RL,DNP,DO NOT POPULATE.
+38,9,"R22-R25,R32-R34,R37,R44",4.7k,R_0402_1005Metric,Yageo,RC0402FR-074K7L,,
+39,1,R30,330R,R_0402_1005Metric,Yageo,RC0402FR-07330RL,,
+40,3,"R43,R45,R46",100R,R_0402_1005Metric,Yageo,RC0402FR-07100RL,,
+41,1,R47,0.47R,R_0603_1608Metric,UNI-ROYAL,CS03W5F470LT5E,,"Was Panasonic ERJ-3RQFR47V (0 at JLCPCB / LCSC). Fall-backs: KOA SR731JTTDR470F C186564, UNI-ROYAL 0603WAF470LT5E C23411."
+42,2,"R48,R50",2.2k,R_0402_1005Metric,Yageo,RC0402FR-072K2L,,
+43,2,"SW1,SW2",TACT,SW_Push_1P1T_NO_CK_KMR2,C&K,KMR231NGLFS,,
+44,1,TP1,+5V_VBUS_F,TestPoint_Pad_D1.5mm,-,- (PCB pad),,
+45,1,TP2,+3V3_DIG,TestPoint_Pad_D1.5mm,-,- (PCB pad),,
+46,1,TP3,+2V5_AUX,TestPoint_Pad_D1.5mm,-,- (PCB pad),,
+47,1,TP4,+1V1_CORE,TestPoint_Pad_D1.5mm,-,- (PCB pad),,
+48,1,TP5,PG_3V3,TestPoint_Pad_D1.5mm,-,- (PCB pad),,
+49,1,TP6,FPGA_TP1,TestPoint_Pad_D1.5mm,-,- (PCB pad),,
+50,1,TP7,FPGA_TP2,TestPoint_Pad_D1.5mm,-,- (PCB pad),,
+51,1,TP8,DONE,TestPoint_Pad_D1.5mm,-,- (PCB pad),,
+52,1,TP10,MCU_VBUS,TestPoint_Pad_D1.5mm,-,- (PCB pad),,
+53,1,TP11,MCU_BOOT0,TestPoint_Pad_D1.5mm,-,- (PCB pad),,
+54,1,TP12,INITN_N,TestPoint_Pad_D1.0mm,-,- (PCB pad),,"ECO B6. 1.0 mm pad under the RF module (accepted 2026-10-13): probe before the module is fitted. top side at board (28.50, 33.58)."
+55,1,TP13,+3V3_FT,TestPoint_Pad_D1.5mm,-,- (PCB pad),,"ECO B11. top side at board (55.40, 2.70)."
+56,1,TP14,FT_PWREN_N,TestPoint_Pad_D1.5mm,-,- (PCB pad),,"ECO B11. top side at board (58.35, 4.95)."
+57,1,TP15,+2V5_FLT,TestPoint_Pad_D1.5mm,-,- (PCB pad),,"ECO B11. bottom side at board (31.00, 35.50) (no top site: the net's copper lies under the RF module)."
+58,1,TP16,+2V5_IO7,TestPoint_Pad_D1.5mm,-,- (PCB pad),,"ECO B11. bottom side at board (15.00, 12.40) (no usable top site), on the +2V5_IO7 track."
+59,1,TP17,+1V8_FT,TestPoint_Pad_D1.5mm,-,- (PCB pad),,"ECO B11. top side at board (37.40, 1.85)."
+60,1,U1,TPS3839K33DBZR,SOT-23,Texas Instruments,TPS3839K33DBZR,,
+61,1,U2,TLV75725PDRVR,WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm_ThermalVias,Texas Instruments,TLV75725PDRVR,,
+62,2,"U3,U4",TLV62569PDRLR,SOT-563,Texas Instruments,TLV62569PDRLR,,"Was TLV62569DRLR (not orderable). Pin 6 = PG (open drain), left open. Marking 19E. Check pin 1 in JLCPCB's placement preview."
+63,1,U5,TLV75733PDRVR,WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm_ThermalVias,Texas Instruments,TLV75733PDRVR,,
+64,1,U6,93LC56B-I/SN,SOIC-8_3.9x4.9mm_P1.27mm,Microchip,93LC56B-I/SN,,
+65,1,U7,FT2232HL,LQFP-64_10x10mm_P0.5mm,FTDI,FT2232HL,,Ordered as C27882 FT2232HL-REEL (FTDI packing code).
+66,1,U8,LFE5U-25F-6BG256C,Lattice_caBGA256_14x14_P0.8mm_Pad0.35_NSMD,Lattice,LFE5U-25F-6BG256C,,
+67,1,U9,W25Q16RVCSJQ,SOIC-8_5.3x5.3mm_P1.27mm,Winbond,W25Q16RVCSJQ,,"Ordered as C31137404 W25Q16RVSSJQ (Winbond's former ordering code of the same SOP-8 208-mil device, QE=1). 43 available. Fall-backs: W25Q64JVSSIQ C179171, W25Q128JVSIQ C97521."
+68,1,U10,W9825G6KB-6,Alliance_TFBGA-54_8x8mm_Layout9x9_P0.8mm,Winbond,W9825G6KB-6,,"Was Alliance AS4C16M16SA-6BIN (0 at JLCPCB). 0 to 70 C case (accepted 2026-10-13). Industrial fall-backs, same balls: ISSI IS42S16160J-7BLI C1348766 (tray; reel code C2063757), IS42S16160J-6BLI-TR C2063680; both X-ray flagged."
+69,1,U11,STM32G474CEU6,QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm_ThermalVias,STMicroelectronics,STM32G474CEU6,,"LCSC C1235412. The first boards have the STM32G473CEU6 (C1342773) instead, which was in stock: same UFQFPN-48 pinout, no HRTIM (unused). The manufacturing BOM in fab_revD orders the G473. Build the firmware for the part that is fitted, MCU=G473 or MCU=G474."
+70,1,Y1,12MHz,Crystal_SMD_5032-2Pin_5.0x3.2mm,Abracon,ABM3-12.000MHZ-D2Y-T,,
+71,4,-,"Standoff M2 x 7 mm, nylon, hex 5 mm, female-female","hardware, hand-fitted",Essentra,HTSN-M2-7-5-1,,"ECO B16, holes HM1-HM4. Not a JLCPCB assembly item. Newark 61AC7694. No M2 x 7.5 mm nylon standoff exists as a stock part: 7 mm + 0.5 mm washer; mate J3, measure the gap, shim to it, never exceed. At HM2 turn a flat towards C28 and R14 (pads 2.82 / 2.88 mm from the hole centre; hex corners reach 2.89 mm)."
+72,4,-,"Washer nylon 0.5 mm (bore 2.6, OD 5.4)","hardware, hand-fitted",Multicomp Pro,MP008054,,"ECO B16 shim, module side of each standoff. Newark 25AK0908 (pack of 200)."
+73,8,-,"Screw M2 x 4 pan head, nickel-plated steel","hardware, hand-fitted",Shuntian,PM2X4nie,,"ECO B16, two per standoff. LCSC C357393 (minimum 100). M2 x 5 also fits; M2 x 6 screws would meet inside the 7 mm standoff."

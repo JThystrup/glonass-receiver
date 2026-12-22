@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "glonass-l1"
+version = "0.1.0"
+description = "Models, simulators and host tools of a GLONASS L1OF receiver built from scratch"
+readme = "README.md"
+license = "MIT"  # everything but hardware/, which this package does not contain (CERN-OHL-P-2.0)
+license-files = ["LICENSE"]
+authors = [{ name = "Jake Thystrup" }]
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0", "scipy>=1.11"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pyserial>=3.5"]  # pyserial: the board tools in scripts/
+
+[project.urls]
+Source = "https://github.com/JThystrup/glonass-receiver"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# The default run skips the slow tier: `pytest -m slow` runs only it, GLONASS_SLOW=1 runs both.
+addopts = "-q -m 'not slow'"
+markers = [
+    "slow: long end-to-end simulations (> ~60 s each or sharing a long fixture); run with -m slow or GLONASS_SLOW=1",
+]
+
+[tool.setuptools.packages.find]
+include = ["glonass*"]

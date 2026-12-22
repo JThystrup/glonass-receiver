@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 500" width="1300" height="500" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474f"/></marker>
+  </defs>
+  <rect width="1300" height="500" fill="#ffffff"/>
+  <text x="650" y="30" text-anchor="middle" font-size="22" font-weight="600" fill="#263238">Where the clocks come from</text>
+
+    <g transform="translate(0,-370)">
+<!-- ============================ carrier ============================ -->
+  <rect x="20" y="420" width="1260" height="430" rx="10" fill="#fafafa" stroke="#90a4ae" stroke-width="1.5"/>
+  <text x="40" y="448" font-size="17" font-weight="600" fill="#263238">The carrier: one PLL, from the RF module's CLKOUT, and the FPGA's own oscillator behind a gate</text>
+
+  <rect x="40" y="518" width="170" height="64" rx="8" fill="#e0f7fa" stroke="#00acc1" stroke-width="1.5"/>
+  <text x="125" y="544" text-anchor="middle" font-size="14" font-weight="600" fill="#006064">CLKOUT_19M2</text>
+  <text x="125" y="565" text-anchor="middle" font-size="13" fill="#00838f">19.2 MHz, ball A7</text>
+  <line x1="210" y1="550" x2="270" y2="550" stroke="#37474f" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="270" y="464" width="300" height="182" rx="8" fill="#e8eaf6" stroke="#5c6bc0" stroke-width="1.5"/>
+  <text x="420" y="492" text-anchor="middle" font-size="15" font-weight="600" fill="#1a237e">glonass_sys_pll (EHXPLLL)</text>
+  <text x="420" y="520" text-anchor="middle" font-size="13" fill="#283593">19.2 MHz x 30 = 576 MHz VCO</text>
+  <text x="420" y="542" text-anchor="middle" font-size="13" fill="#283593">96 MHz inside, for feedback only</text>
+  <text x="420" y="572" text-anchor="middle" font-size="13" fill="#283593">CLKOUT is the receiver's only clock:</text>
+  <text x="420" y="594" text-anchor="middle" font-size="13" fill="#283593">without it the CPU does not run</text>
+
+  <line x1="570" y1="491" x2="660" y2="491" stroke="#37474f" stroke-width="2" marker-end="url(#a)"/>
+  <text x="615" y="484" text-anchor="middle" font-size="12" fill="#37474f">CLKOP / 12</text>
+  <line x1="570" y1="555" x2="660" y2="555" stroke="#37474f" stroke-width="2" marker-end="url(#a)"/>
+  <text x="615" y="548" text-anchor="middle" font-size="12" fill="#37474f">CLKOS / 6</text>
+  <line x1="570" y1="619" x2="660" y2="619" stroke="#37474f" stroke-width="2" marker-end="url(#a)"/>
+  <text x="615" y="612" text-anchor="middle" font-size="12" fill="#37474f">CLKOS2</text>
+
+  <rect x="660" y="464" width="330" height="54" rx="8" fill="#e8eaf6" stroke="#5c6bc0" stroke-width="1.5"/>
+  <text x="825" y="485" text-anchor="middle" font-size="14" font-weight="600" fill="#1a237e">sys, 48 MHz</text>
+  <text x="825" y="505" text-anchor="middle" font-size="13" fill="#283593">CPU, bus, sample hub, capture, host link</text>
+  <rect x="660" y="528" width="330" height="54" rx="8" fill="#fff3e0" stroke="#fb8c00" stroke-width="1.5"/>
+  <text x="825" y="549" text-anchor="middle" font-size="14" font-weight="600" fill="#e65100">clk96, 96 MHz</text>
+  <text x="825" y="569" text-anchor="middle" font-size="13" fill="#ef6c00">correlator</text>
+  <rect x="660" y="592" width="330" height="54" rx="8" fill="#ffffff" stroke="#5c6bc0" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="825" y="613" text-anchor="middle" font-size="14" font-weight="600" fill="#1a237e">SDRAM clock, 48 MHz, 90 degrees</text>
+  <text x="825" y="633" text-anchor="middle" font-size="13" fill="#283593">SDRAM images (opt-in: a 72 MHz flash clock)</text>
+
+  <rect x="1030" y="464" width="230" height="182" rx="8" fill="#ffffff" stroke="#90a4ae" stroke-width="1.5"/>
+  <text x="1145" y="490" text-anchor="middle" font-size="14" font-weight="600" fill="#263238">Made from sys by logic</text>
+  <text x="1145" y="520" text-anchor="middle" font-size="13" fill="#455a64">SPI flash clock 24 MHz</text>
+  <text x="1145" y="538" text-anchor="middle" font-size="13" fill="#455a64">(sys / 2, in bursts)</text>
+  <text x="1145" y="566" text-anchor="middle" font-size="13" fill="#455a64">STM32 link clock 12 MHz</text>
+  <text x="1145" y="584" text-anchor="middle" font-size="13" fill="#455a64">(sys / 4, STM32-link images)</text>
+
+  <polyline points="125,582 125,703 660,703" fill="none" stroke="#37474f" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="125,703 125,752 1145,752 1145,722" fill="none" stroke="#37474f" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="660" y="676" width="330" height="54" rx="8" fill="#eceff1" stroke="#607d8b" stroke-width="1.5"/>
+  <text x="825" y="697" text-anchor="middle" font-size="14" font-weight="600" fill="#263238">STM32 clock input, 19.2 MHz</text>
+  <text x="825" y="717" text-anchor="middle" font-size="13" fill="#455a64">a copy of CLKOUT on ball A3, no PLL</text>
+  <rect x="1030" y="668" width="230" height="54" rx="8" fill="#e0f7fa" stroke="#00acc1" stroke-width="1.5"/>
+  <text x="1145" y="689" text-anchor="middle" font-size="13" font-weight="600" fill="#006064">clk_adc, 19.2 MHz</text>
+  <text x="1145" y="709" text-anchor="middle" font-size="12" fill="#00838f">CLKOUT itself: ADC pins, live FIFO, PPS</text>
+
+  <rect x="40" y="782" width="170" height="54" rx="8" fill="#e8f5e9" stroke="#43a047" stroke-width="1.5"/>
+  <text x="125" y="804" text-anchor="middle" font-size="14" font-weight="600" fill="#1b5e20">On-chip oscillator</text>
+  <text x="125" y="824" text-anchor="middle" font-size="13" fill="#2e7d32">OSCG, about 2.42 MHz</text>
+  <line x1="210" y1="809" x2="270" y2="809" stroke="#37474f" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="270" y="782" width="300" height="54" rx="8" fill="#ffffff" stroke="#43a047" stroke-width="1.5"/>
+  <text x="420" y="804" text-anchor="middle" font-size="14" font-weight="600" fill="#1b5e20">Clock gate</text>
+  <text x="420" y="824" text-anchor="middle" font-size="13" fill="#2e7d32">shut while the receiver runs</text>
+  <line x1="570" y1="809" x2="660" y2="809" stroke="#37474f" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="660" y="782" width="330" height="54" rx="8" fill="#e8f5e9" stroke="#43a047" stroke-width="1.5"/>
+  <text x="825" y="804" text-anchor="middle" font-size="14" font-weight="600" fill="#1b5e20">MAX2769B configuration, CLKOUT watchdog</text>
+  <text x="825" y="824" text-anchor="middle" font-size="13" fill="#2e7d32">SPI clock about 605 kHz (oscillator / 4)</text>
+  <text x="1145" y="804" text-anchor="middle" font-size="13" font-style="italic" fill="#455a64">ungated, it also runs</text>
+  <text x="1145" y="824" text-anchor="middle" font-size="13" font-style="italic" fill="#455a64">the self-test image</text>
+  </g>
+</svg>

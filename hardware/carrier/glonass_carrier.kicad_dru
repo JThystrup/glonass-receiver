@@ -1,0 +1,65 @@
+(version 1)
+# Names this file depends on - check them after every re-annotation and every net or sheet rename:
+#   courtyards of U8, U10, R49, Y1; rule areas bga_u10_escape, rf_zone; zones GND_top_fill, GND_bot_fill; layer name Sig-Top
+#   nets *FT_OSCI, *FT_OSCO (local labels on sheet USB_FT2232H), GND; net classes clocks, sdram_bus, usb_diff
+
+# --- BGA escape zones: relax to fab minimums inside the two BGA courtyards ---
+(rule "bga_escape_clearance"
+	(condition "A.intersectsCourtyard('U8') || A.intersectsCourtyard('U10') || A.intersectsArea('bga_u10_escape')")
+	(constraint clearance (min 0.1mm)))
+
+(rule "bga_escape_track"
+	(condition "A.Type == 'Track' && (A.intersectsCourtyard('U8') || A.intersectsCourtyard('U10') || A.intersectsArea('bga_u10_escape'))")
+	(constraint track_width (min 0.1mm) (opt 0.1mm)))
+
+(rule "bga_fanout_via"
+	(condition "A.Type == 'Via' && (A.intersectsCourtyard('U8') || A.intersectsCourtyard('U10') || A.intersectsArea('bga_u10_escape'))")
+	(constraint via_diameter (min 0.4mm) (opt 0.45mm))
+	(constraint hole_size (min 0.2mm) (opt 0.2mm)))
+
+# --- clocks get ~3W spacing outside the escape zones ---
+# zones are excluded: the 3W rule is about neighbouring tracks. Measured plane fill: 0.10 mm to via pads, 0.20 mm hole to plane everywhere
+# (bga_escape_clearance above also matches zones; the webs between 0.8 mm pitch fanout vias depend on that 0.10 mm - do not raise it)
+(rule "clock_spacing"
+	(condition "A.NetClass == 'clocks' && B.Type != 'Zone' && !A.intersectsCourtyard('U8') && !A.intersectsCourtyard('U10') && !A.intersectsCourtyard('R49')")
+	(constraint clearance (min 0.18mm) (opt 0.3mm)))
+
+
+# --- keep other signals out from under the crystal ---
+# top layer only: the crystal loop must stay clean; inner/bottom tracks sit behind the solid GND1 plane (2026-10-06)
+(rule "crystal_keepout"
+	(condition "A.intersectsCourtyard('Y1') && A.Type == 'Track' && A.Layer == 'Sig-Top' && A.NetName != '*FT_OSCI' && A.NetName != '*FT_OSCO' && A.NetName != 'GND'")
+	(constraint disallow track))
+
+# (r49_local removed 2026-10-06: it relaxed 0.15 -> 0.13 around R49; the board default is now 0.10)
+
+# --- outer GND fills: a single spoke is enough on 0402 pads that also have a via drop (2026-10-06) ---
+(rule "gnd_fill_spokes"
+	(condition "A.Type == 'Zone' && (A.Name == 'GND_top_fill' || A.Name == 'GND_bot_fill')")
+	(constraint min_resolved_spokes 1))
+
+# --- outer GND pours keep 0.25 mm from everything (otherwise the BGA rule relaxes them to 0.10 and the pour hugs mask openings; 2026-10-06) ---
+(rule "outer_gnd_pour_clearance"
+	(condition "A.Type == 'Zone' && (A.Name == 'GND_top_fill' || A.Name == 'GND_bot_fill')")
+	(constraint clearance (min 0.25mm)))
+
+# --- JLCPCB capability: SMD pad to pad 0.15 mm (2026-10-06) ---
+(rule "smd_pad_gap"
+	(condition "A.Type == 'Pad' && B.Type == 'Pad'")
+	(constraint clearance (min 0.15mm)))
+
+# --- EMI: the RF module's antenna input, LNA and SAW sit face-down over this area. Fast nets stay off Sig-Top here.
+#     Warning only. This rule does NOT look inside U8's courtyard (28 % of the zone: the ball escapes have to be on top
+#     there); the flagged segments on the Round 23 board are router copper at the zone edge and at R51's pads ---
+(rule "rf_zone_no_fast_top"
+	(severity warning)
+	(condition "A.Type == 'Track' && A.Layer == 'Sig-Top' && A.intersectsArea('rf_zone') && !A.intersectsCourtyard('U8') && (A.NetClass == 'clocks' || A.NetClass == 'sdram_bus' || A.NetClass == 'usb_diff')")
+	(constraint disallow track))
+
+# --- the same for clocks WITHOUT the courtyard exemption (EMI review 2026-10-06): a 19.2 MHz clock on the top layer under the
+#     front end puts its 83rd harmonic (1593.6 MHz) into the sampled band. Short ball escapes are expected and accepted by
+#     name; anything longer is a finding. Round 24: MCU_CLK_19M2 is down to its 1.55 mm escape at ball A3 (was 10.6 mm) ---
+(rule "rf_zone_no_clock_top"
+	(severity warning)
+	(condition "A.Type == 'Track' && A.Layer == 'Sig-Top' && A.intersectsArea('rf_zone') && A.intersectsCourtyard('U8') && A.NetClass == 'clocks'")
+	(constraint disallow track))

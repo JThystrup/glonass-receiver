@@ -1,0 +1,54 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Radio captures: complex int16 at 20 MSPS is 80 MB/s, so these never go in.
+*.iq
+*.dat
+*.bin
+*.sigmf-data
+captures/
+
+# Build outputs live outside the repository, under GLONASS_BUILD_ROOT (default ~/glonass-build, glonass/devpaths.py).
+# These patterns catch what a tool drops here by accident. Generated sources that are committed (gateware/boards/carrier.lpf,
+# gateware/rtl/max2769b_regs.vh, gateware/sim/glonass_code_vector.hex, tests/data/*) don't match them, and the tests check
+# those byte for byte against their generators.
+gateware/build/
+out/
+*.bit
+*.svf
+*.config
+*.vvp
+*.vcd
+*.fst
+*.o
+*.obj
+*.elf
+*.dll
+*.exe
+*.map
+*.glsc
+*.iq.json
+*.log
+gate_reports/
+
+# KiCad's local state. The sources (.kicad_pro, _sch, _pcb, _sym, _mod) are committed.
+*-backups/
+.history/
+*.kicad_prl
+*.kicad_sch-bak
+*.kicad_pcb-bak
+fp-info-cache
+*.net
+*.rpt
+*.lck
+
+# Manufacturing: the gerber zip is what gets uploaded, so the zip is tracked. The loose gerbers and the STEP models of
+# whole boards can be made again from the KiCad files.
+hardware/**/gerber/
+hardware/**/gerbers/
+hardware/**/fab*/**/*.step
+hardware/carrier/*.step

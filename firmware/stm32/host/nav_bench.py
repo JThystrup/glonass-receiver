@@ -1,0 +1,214 @@
+"""The STM32 position-solver bench (firmware/stm32/bench/nav_bench.c): read its results over SWD (the J-Link on J5,
+without stopping the core) and check every double against the host build of the same code.
+
+    .venv/Scripts/python firmware/stm32/host/nav_bench.py --write-epoch   # the bench's test epoch (C source)
+    make -C firmware/stm32 MCU=G473 bench bench-flash
+    .venv/Scripts/python firmware/stm32/host/nav_bench.py [--serial N] [--json out.json]
+    make -C firmware/stm32 MCU=G473 flash          # the USB bridge back
+
+With the J-Link on another host (a Raspberry Pi, say): flash nav_bench.hex there with JLinkExe, dump the result block with
+`savebin res.bin 0x20000000 <RESULTS_SIZE>` and compare it here with --from-bin res.bin.
+
+The epoch: real broadcast ephemerides, 8 satellites, Wettzell, 10 min from tb (firmware/host_tests/cycle_estimate.py
+make_epoch), written as the structures' bytes: the M4's layout equals the host's, and the image checks every sizeof
+before using them.
+
+Exit status 0 when all five results are bit-identical to the host's (three solver calls, the filter's start and epoch).
+"""
+from __future__ import annotations
+
+import argparse
+import ctypes as C
+import json
+import re
+import struct
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+sys.path[:0] = [str(HERE), str(REPO / "firmware" / "host_tests"), str(REPO)]
+
+from swd_dap import Dap  # noqa: E402
+
+RESULTS = 0x20000000
+MAGIC_DONE = 0x314E424E  # "NBN1"
+TESTS = ("pvt_cold", "pvt_warm_skip_coarse", "pvt_steady_1hz", "kf_start", "kf_epoch_1hz")
+HEAD = struct.Struct("<10I")           # magic version sysclk clock_state n_sats sizes[3] sizes_ok stack_peak
+TEST = struct.Struct("<IiII5d")        # cycles status iterations n_used ecef[3] clock_bias time_s
+PROP_MAX_GAP_S = 120.0                 # pvt.h PVT_PROP_MAX_GAP_S
+
+
+def host_reference():
+    """The bench's five tests on the host DLL, with the same epoch."""
+    import cycle_estimate as ce
+    import fwnav as F
+
+    L = F.lib()
+    ep = ce.make_epoch(8)
+    n, cfg = len(ep["obs"]), ep["cfg"]
+    cold = F.solve(ep["obs"], ep["eph"], ep["t_rx"], ep["day"], cfg)
+    cfg_s = F.PvtConfig.from_buffer_copy(cfg)
+    cfg_s.has_x0 = 1
+    for i in range(3):
+        cfg_s.x0[i] = cold.ecef_m[i]
+    cfg_s.skip_coarse = 1
+    warm = F.solve(ep["obs"], ep["eph"], ep["t_rx"], ep["day"], cfg_s)
+    props = (F.GloProp * n)()
+
+    def prime():  # nav_bench.c prime_props
+        for i in range(n):
+            pos, vel, clk = (C.c_double * 3)(), (C.c_double * 3)(), C.c_double()
+            L.glo_prop_reset(C.byref(props[i]))
+            L.glo_sat_state_incremental(C.byref(props[i]), C.byref(ep["eph"][i]), ep["t_true"] - 1.0 - 0.07,
+                                        cfg.step_s, PROP_MAX_GAP_S, pos, vel, C.byref(clk))
+
+    prime()
+    steady = F.solve_prop(ep["obs"], ep["eph"], props, ep["t_rx"], ep["day"], cfg_s)
+    # the navigation filter: its start from the cold fix, then four 1 Hz epochs on the same measurements, each
+    # after a steady solve on freshly primed propagators (as the engine runs it)
+    KL = F.kf_lib()
+    kf, kc = F.NavKf(), F.NavKfConfig()
+    KL.nav_kf_init(kf)
+    KL.nav_kf_config_default(kc)
+    start = _as_result(F.kf_step(kf, kc, cfg, 1.0, ep["obs"], ep["eph"], ep["t_rx"], ep["day"], cold, None), kf)
+    for _ in range(4):
+        prime()
+        F.solve_prop(ep["obs"], ep["eph"], props, ep["t_rx"], ep["day"], cfg_s)
+        epoch = F.kf_step(kf, kc, cfg, 1.0, ep["obs"], ep["eph"], ep["t_rx"], ep["day"], None, None, props=props)
+    epoch = _as_result(epoch, kf)
+    sizes = (C.sizeof(F.GloEph), C.sizeof(F.PvtObs), C.sizeof(F.PvtConfig))
+    return [cold, warm, steady, start, epoch], sizes, ep
+
+
+def _as_result(o, kf):
+    """A filter output in the bench's record (nav_bench.c record_kf: time_s holds the position covariance's
+    trace)."""
+    from types import SimpleNamespace
+
+    return SimpleNamespace(status=o.quality, iterations=o.n_pr, n_used=o.n_rr, ecef_m=list(o.ecef_m),
+                           clock_bias_s=o.clock_bias_s, time_s=kf.P[0][0] + kf.P[1][1] + kf.P[2][2])
+
+
+def default_epoch() -> Path:
+    from glonass import devpaths
+
+    return devpaths.build("stm32", "fw_G473_nav_bench") / "epoch.c"  # the Makefile's BENCH_EPOCH for MCU=G473
+
+
+def c_bytes(name: str, data: bytes) -> str:
+    rows = [", ".join(f"0x{b:02x}" for b in data[i:i + 16]) for i in range(0, len(data), 16)]
+    return f"const unsigned char {name}[{len(data)}] __attribute__((aligned(8))) = {{\n  " + ",\n  ".join(rows) + "\n};\n"
+
+
+def write_epoch(path: Path) -> None:
+    """The C source of the bench's epoch (the names bench/nav_bench.c declares)."""
+    import fwnav as F
+
+    refs, sizes, ep = host_reference()
+    cold = refs[0]
+    n = len(ep["obs"])
+    cfg_s = F.PvtConfig.from_buffer_copy(ep["cfg"])
+    cfg_s.has_x0 = 1
+    for i in range(3):
+        cfg_s.x0[i] = cold.ecef_m[i]
+    cfg_s.skip_coarse = 1
+    src = ["/* generated by firmware/stm32/host/nav_bench.py --write-epoch -- do not edit */", "#include <stdint.h>", "",
+           f"const uint32_t epoch_n = {n};",
+           f"const uint32_t epoch_sizes[3] = {{{sizes[0]}u, {sizes[1]}u, {sizes[2]}u}}; /* on the host */",
+           f"const double epoch_t_rx = {ep['t_rx']!r};",
+           f"const double epoch_t_true = {ep['t_true']!r};",
+           f"const int32_t epoch_day = {ep['day']};",
+           "const double epoch_host_ecef[3] = {%r, %r, %r};" % tuple(cold.ecef_m),
+           c_bytes("epoch_eph", bytes((F.GloEph * n)(*ep["eph"]))),
+           c_bytes("epoch_obs", bytes((F.PvtObs * n)(*ep["obs"]))),
+           c_bytes("epoch_cfg", bytes(ep["cfg"])),
+           c_bytes("epoch_cfg_steady", bytes(cfg_s))]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(src), encoding="utf-8")
+
+
+def epoch_file_matches(cold, path: Path) -> bool:
+    """The bench was built from this epoch file: its host fix must be this one."""
+    text = path.read_text(encoding="utf-8")
+    m = re.search(r"epoch_host_ecef\[3\] = \{([^}]*)\}", text)
+    return m is not None and [float(v) for v in m.group(1).split(",")] == list(cold.ecef_m)
+
+
+RESULTS_SIZE = HEAD.size + len(TESTS) * TEST.size
+
+
+def read_bench(serial, timeout_s: float = 30.0, from_bin: Path | None = None):
+    """The result block over SWD, or from a dump of it (from_bin: RESULTS_SIZE bytes at RESULTS, e.g. a J-Link
+    `savebin` on another host; the core state is then unknown, None)."""
+    if from_bin is not None:
+        raw, halted = from_bin.read_bytes(), None
+        if len(raw) < RESULTS_SIZE or struct.unpack_from("<I", raw)[0] != MAGIC_DONE:
+            raise RuntimeError(f"{from_bin}: not a finished bench's result block")
+        return _unpack(raw) + (halted,)
+    with Dap(serial) as d:
+        t_end = time.time() + timeout_s
+        while d.read_word(RESULTS) != MAGIC_DONE:
+            if time.time() > t_end:
+                raise RuntimeError("the bench did not finish (is nav_bench flashed and the board powered?)")
+            time.sleep(0.2)
+        raw = d.read_bytes(RESULTS, RESULTS_SIZE)
+        halted = d.halted()
+    return _unpack(raw) + (halted,)
+
+
+def _unpack(raw: bytes):
+    head = HEAD.unpack_from(raw, 0)
+    tests = [TEST.unpack_from(raw, HEAD.size + i * TEST.size) for i in range(len(TESTS))]
+    return head, tests
+
+
+def bits(x: float) -> int:
+    return struct.unpack("<Q", struct.pack("<d", x))[0]
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--serial", type=int)
+    ap.add_argument("--json", type=Path)
+    ap.add_argument("--epoch", type=Path, help="the bench's epoch file (default: the Makefile's for MCU=G473)")
+    ap.add_argument("--write-epoch", action="store_true", help="write the epoch file and stop")
+    ap.add_argument("--from-bin", type=Path, help=f"compare a dump of the result block instead of reading it over "
+                                                  f"SWD ({RESULTS_SIZE} bytes at 0x{RESULTS:08X})")
+    a = ap.parse_args(argv)
+    epoch = a.epoch or default_epoch()
+    if a.write_epoch:
+        write_epoch(epoch)
+        print(f"nav_bench: {epoch}")
+        return 0
+    ref, host_sizes, _ep = host_reference()
+    head, tests, halted = read_bench(a.serial, from_bin=a.from_bin)
+    _magic, version, sysclk, clock_state, n_sats, s0, s1, s2, sizes_ok, stack_peak = head
+    core = "unknown" if halted is None else "HALTED" if halted else "running"
+    print(f"nav_bench v{version}: HCLK {sysclk} Hz (clock state {clock_state}), {n_sats} satellites, "
+          f"stack peak {stack_peak} B, core {core}")
+    out = {"sysclk_hz": sysclk, "clock_state": clock_state, "stack_peak": stack_peak, "tests": {}}
+    ok = bool(sizes_ok) and (s0, s1, s2) == host_sizes and epoch_file_matches(ref[0], epoch)
+    if not ok:
+        print(f"  structure sizes / epoch differ: target {(s0, s1, s2)} host {host_sizes} sizes_ok {sizes_ok}")
+    for name, t, h in zip(TESTS, tests, ref):
+        cycles, status, iters, n_used, x, y, z, bias, time_s = t
+        target = (x, y, z, bias, time_s)
+        host = (*h.ecef_m, h.clock_bias_s, h.time_s)
+        same = [bits(u) == bits(v) for u, v in zip(target, host)]
+        exact = all(same) and (status, iters, n_used) == (h.status, h.iterations, h.n_used)
+        dmax = max(abs(u - v) for u, v in zip(target[:3], host[:3]))
+        ms = cycles * 1000.0 / sysclk if sysclk else float("nan")
+        print(f"  {name:22s} {ms:8.2f} ms ({cycles} cycles)  status {status} it {iters} used {n_used}  "
+              f"{'bit-identical' if exact else f'DIFFERS (max {dmax:.3e} m, fields {same})'}")
+        out["tests"][name] = {"cycles": cycles, "ms": ms, "status": status, "iterations": iters, "n_used": n_used,
+                              "bit_identical": exact, "max_diff_m": dmax}
+        ok = ok and exact
+    if a.json:
+        a.json.write_text(json.dumps(out, indent=1), encoding="utf-8")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

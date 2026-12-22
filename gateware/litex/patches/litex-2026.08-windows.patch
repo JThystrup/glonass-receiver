@@ -1,0 +1,36 @@
+diff --git a/litex/build/yosys_nextpnr_toolchain.py b/litex/build/yosys_nextpnr_toolchain.py
+index b323e506b..e0abf7ef9 100644
+--- a/litex/build/yosys_nextpnr_toolchain.py
++++ b/litex/build/yosys_nextpnr_toolchain.py
+@@ -6,6 +6,7 @@
+ # Copyright (c) 2019 Florent Kermarrec <florent@enjoy-digital.fr>
+ # SPDX-License-Identifier: BSD-2-Clause
+ 
++import os
+ import sys
+ import subprocess
+ from shutil import which
+@@ -242,7 +243,9 @@ class YosysNextPNRToolchain(GenericToolchain):
+             msg += "- Add Yosys/Nextpnr toolchain to your $PATH."
+             raise OSError(msg)
+ 
+-        if subprocess.call(shell + [script]) != 0:
++        # Absolute path: with NoDefaultCurrentDirectoryInExePath set in the environment,
++        # cmd /c does not search the current directory for the .bat.
++        if subprocess.call(shell + [os.path.abspath(script)]) != 0:
+             raise OSError("Error occured during Yosys/Nextpnr's script execution.")
+ 
+ def yosys_nextpnr_args(parser):
+diff --git a/litex/soc/software/libc/Makefile b/litex/soc/software/libc/Makefile
+index 0adcc0371..43f70ff53 100644
+--- a/litex/soc/software/libc/Makefile
++++ b/litex/soc/software/libc/Makefile
+@@ -155,7 +155,7 @@ MINIMAL_PICOLIBC_SRCS += \
+ endif
+ 
+ define minimal_obj
+-minimal_$(subst /,_,$(basename $(1))).o
++minimal_$(subst /,_,$(subst \,_,$(basename $(patsubst $(PICOLIBC_SRC_DIR)/%,%,$(1))))).o
+ endef
+ 
+ MINIMAL_PICOLIBC_OBJECTS = $(foreach src,$(MINIMAL_PICOLIBC_SRCS),$(call minimal_obj,$(src)))

@@ -1,0 +1,2 @@
+# Text is LF on every platform. Tests compare generated files byte for byte, and bash rejects CRLF scripts.
+* text=auto eol=lf

@@ -1,0 +1,6 @@
+# Generated Verilog headers and shell scripts must stay LF on every platform: tests compare
+# the generated .vh byte-for-byte, and bash rejects CRLF scripts.
+*.v   text eol=lf
+*.vh  text eol=lf
+*.sh  text eol=lf
+*.lpf text eol=lf

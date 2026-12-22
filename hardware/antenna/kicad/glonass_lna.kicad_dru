@@ -1,0 +1,9 @@
+(version 1)
+(rule "J2 centre pin launch, inner layers"
+  (layer inner)
+  (condition "A.Reference == 'J2' && A.NetName == '/RF_OUT'")
+  (constraint clearance (min 1.0mm)))
+(rule "J2 centre pin launch, B.Cu"
+  (layer "B.Cu")
+  (condition "A.Reference == 'J2' && A.NetName == '/RF_OUT'")
+  (constraint clearance (min 1.0mm)))

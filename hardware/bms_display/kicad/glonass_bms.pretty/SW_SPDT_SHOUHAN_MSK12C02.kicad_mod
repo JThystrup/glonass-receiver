@@ -1,0 +1,209 @@
+(footprint "SW_SPDT_SHOUHAN_MSK12C02"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "SHOU HAN MSK12C02 right-angle SMD slide switch, SPDT (2 = common). Land pattern from the maker's drawing and JLCPCB's footprint (pads cover both). Knob at -y, 2.85 mm from the hole line, 1.6 mm travel.")
+	(property "Reference" "REF**"
+		(at 0 3.6 0)
+		(layer "F.SilkS")
+		(uuid "46a5bb78-f04e-4f28-b4a8-de37250042ae")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Value" "SW_SPDT_SHOUHAN_MSK12C02"
+		(at 0 -4.2 0)
+		(layer "F.Fab")
+		(uuid "b105a830-5698-4171-a3f5-feb2bc874cb3")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ddd7efba-d863-4b18-921d-064f1da44bc6")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6a6a6159-8e20-4214-b046-06bfdd87c14e")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -4.099999 -0.5)
+		(end -4.099999 0.5)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "f2cc82b7-1a80-4fe1-bc7f-3217ad4ea6a6")
+	)
+	(fp_line
+		(start -2.95 -1.5)
+		(end 2.95 -1.5)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "d8e8483d-f4e1-4697-a109-d9169aa4f89e")
+	)
+	(fp_line
+		(start 4.099999 -0.5)
+		(end 4.099999 0.5)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "d38d8d0c-9d7f-4271-9656-a56028a61a7f")
+	)
+	(fp_rect
+		(start -4.45 -3.1)
+		(end 4.45 3.15)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "ee1a3b1a-d6e3-4a72-a55d-824aea3cb8aa")
+	)
+	(fp_rect
+		(start -4 -1.4)
+		(end 4 1.4)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "7e87d0ab-c35c-46dc-a94c-0aef5fbeaf59")
+	)
+	(fp_rect
+		(start -1.45 -2.85)
+		(end -0.15 -1.4)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "881e9eaf-7573-4e64-9cab-9a03f09895a7")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "8dc2477b-bd6a-4b57-b3e5-a6eb0105ef47")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.08)
+			)
+		)
+	)
+	(pad "" smd roundrect
+		(at -3.6 -1.125)
+		(size 1.2 0.75)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(thermal_bridge_angle 45)
+		(uuid "37e7719d-fa12-4ccb-9200-423211820725")
+	)
+	(pad "" smd roundrect
+		(at -3.6 1.125)
+		(size 1.2 0.75)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(thermal_bridge_angle 45)
+		(uuid "be3922a5-713c-4ef8-982c-2a0a1015f3ce")
+	)
+	(pad "" np_thru_hole circle
+		(at -1.5 0)
+		(size 0.85 0.85)
+		(drill 0.85)
+		(layers "*.Cu" "*.Mask")
+		(uuid "4adbe9b9-b753-4943-9f52-ef1e2e897fcf")
+	)
+	(pad "" np_thru_hole circle
+		(at 1.5 0)
+		(size 0.85 0.85)
+		(drill 0.85)
+		(layers "*.Cu" "*.Mask")
+		(uuid "f5b3ab26-1c47-41ea-94d4-f19606f1596b")
+	)
+	(pad "" smd roundrect
+		(at 3.6 -1.125)
+		(size 1.2 0.75)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(thermal_bridge_angle 45)
+		(uuid "19c77c8a-8f14-49c8-a6f0-785063472dd4")
+	)
+	(pad "" smd roundrect
+		(at 3.6 1.125)
+		(size 1.2 0.75)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(thermal_bridge_angle 45)
+		(uuid "ff47709f-cb95-40ed-b04d-022836b44bd8")
+	)
+	(pad "1" smd roundrect
+		(at 2.25 2.1)
+		(size 0.6 1.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(thermal_bridge_angle 45)
+		(uuid "b41a4bd7-b1db-4896-81e2-af352235d9e9")
+	)
+	(pad "2" smd roundrect
+		(at -0.75 2.1)
+		(size 0.6 1.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(thermal_bridge_angle 45)
+		(uuid "41946262-4406-45b3-b203-db0bcedaddef")
+	)
+	(pad "3" smd roundrect
+		(at -2.25 2.1)
+		(size 0.6 1.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(thermal_bridge_angle 45)
+		(uuid "d6ffff7e-b3ca-4913-96d1-8bba7f41727c")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/3dmodels/SW_SPDT_SHOUHAN_MSK12C02_body.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+
+  (lib (name "glonass_bms") (type "KiCad") (uri "${KIPRJMOD}/glonass_bms.pretty") (options "") (descr "")))

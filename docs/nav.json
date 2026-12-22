@@ -1,0 +1,128 @@
+{
+  "title": "GLONASS L1 receiver",
+  "tagline": "A satellite navigation receiver built from scratch: antenna, radio, FPGA and firmware.",
+  "home": "README.md",
+  "repository": {
+    "url": "https://github.com/JThystrup/glonass-receiver",
+    "branch": "main",
+    "docs_dir": "docs"
+  },
+  "labels": {
+    "guides/raspberry-pi-logger.md": "Log it from a Raspberry Pi",
+    "hardware/antenna.md": "Active antenna",
+    "hardware/rf-module.md": "RF module",
+    "hardware/carrier.md": "Carrier board",
+    "hardware/top-board.md": "Battery and display board",
+    "CARRIER_BRINGUP.md": "Carrier bring-up",
+    "fpga/blocks.md": "Blocks: the front end",
+    "fpga/blocks-processing.md": "Blocks: processing",
+    "fpga/blocks-host-memory.md": "Blocks: CPU, memory, host link",
+    "FW9_CLOCK_RULE.md": "Clock harmonic rule",
+    "reference/CORRELATOR_SPEC.md": "Correlator specification",
+    "reference/CORR_RTL.md": "Correlator RTL",
+    "firmware/receiver-flow.md": "The life of a fix",
+    "firmware/timing.md": "Time and PPS",
+    "firmware/stm32.md": "STM32 firmware",
+    "MCU_LINK.md": "FPGA to STM32 link",
+    "reference/ACQUISITION_DESIGN.md": "Acquisition design",
+    "reference/SCENARIO_E2E.md": "Scenario builder"
+  },
+  "sections": [
+    {
+      "title": "Overview",
+      "pages": [
+        "how-it-works.md",
+        "STATUS.md",
+        "faq.md",
+        "troubleshooting.md",
+        "glossary.md"
+      ]
+    },
+    {
+      "title": "Getting started",
+      "index": "getting-started/README.md",
+      "pages": [
+        "getting-started/what-you-need.md",
+        "getting-started/without-hardware.md",
+        "getting-started/first-fix.md"
+      ]
+    },
+    {
+      "title": "Guides",
+      "index": "guides/README.md",
+      "pages": [
+        "guides/map-viewer.md",
+        "guides/raspberry-pi-logger.md",
+        "guides/status-display.md",
+        "guides/held-position.md",
+        "guides/pps-timing.md",
+        "guides/read-registers.md",
+        "guides/updating-the-receiver.md"
+      ]
+    },
+    {
+      "title": "Hardware",
+      "index": "hardware/README.md",
+      "pages": [
+        "hardware/antenna.md",
+        "hardware/rf-module.md",
+        "hardware/carrier.md",
+        "hardware/top-board.md",
+        "CARRIER_BRINGUP.md"
+      ]
+    },
+    {
+      "title": "FPGA",
+      "index": "fpga/README.md",
+      "pages": [
+        "fpga/build.md",
+        "fpga/clocks.md",
+        "fpga/blocks.md",
+        "fpga/blocks-processing.md",
+        "fpga/blocks-host-memory.md",
+        "fpga/memory-map.md",
+        "fpga/simulation.md",
+        "FW9_CLOCK_RULE.md",
+        "reference/CORRELATOR_SPEC.md",
+        "reference/CORR_RTL.md"
+      ]
+    },
+    {
+      "title": "Firmware",
+      "index": "firmware/README.md",
+      "pages": [
+        "firmware/receiver-flow.md",
+        "firmware/build.md",
+        "firmware/configuration.md",
+        "firmware/timing.md",
+        "firmware/stm32.md",
+        "firmware/nmea.md",
+        "firmware/registers.md",
+        "MCU_LINK.md",
+        "reference/ACQUISITION_DESIGN.md"
+      ]
+    },
+    {
+      "title": "Software",
+      "index": "software/README.md",
+      "pages": [
+        "software/tools.md",
+        "software/python-package.md"
+      ]
+    },
+    {
+      "title": "Testing",
+      "index": "testing/README.md",
+      "pages": [
+        "testing/fault-injection.md",
+        "reference/SCENARIO_E2E.md"
+      ]
+    },
+    {
+      "title": "About these docs",
+      "pages": [
+        "STYLE.md"
+      ]
+    }
+  ]
+}

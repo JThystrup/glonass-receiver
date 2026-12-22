@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img">
+<title>How the boards fit together</title>
+<desc>Antenna to RF module to the carrier board, then USB or a serial link to a PC or Raspberry Pi; a J-Link programs the carrier.</desc>
+<defs><marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474f"/></marker><marker id="a-clock" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ef6c00"/></marker><marker id="a-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1565c0"/></marker><marker id="a-status" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00796b"/></marker><marker id="a-spi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8e24aa"/></marker><marker id="a-pps" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker><marker id="a-3v3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62828"/></marker><marker id="a-gnd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#546e7a"/></marker><pattern id="hatch-red" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#ffcdd2"/><line x1="0" y1="0" x2="0" y2="8" stroke="#e57373" stroke-width="2.2"/></pattern><pattern id="hatch-grey" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#f5f5f5"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cfd8dc" stroke-width="2"/></pattern><pattern id="hatch-amber" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff8e1"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ffcc80" stroke-width="2"/></pattern></defs>
+<rect width="1200" height="700" fill="#ffffff"/>
+<text x="600" y="34" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#263238" text-anchor="middle">How the boards fit together</text>
+<text x="600" y="57" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#455a64" text-anchor="middle">An antenna, the RF module, the carrier board, and a host that reads the position.</text>
+<rect x="24" y="235" width="150" height="110" rx="10" fill="#eceff1" stroke="#607d8b" stroke-width="1.8"/>
+<text x="99" y="263" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#263238" text-anchor="middle">Antenna</text>
+<text x="99" y="285" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#455a64" text-anchor="middle">active, own or bought</text>
+<text x="99" y="304" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#455a64" text-anchor="middle">GLONASS L1</text>
+<text x="99" y="323" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#455a64" text-anchor="middle">1598 to 1606 MHz</text>
+<rect x="222" y="195" width="190" height="190" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="1.8"/>
+<text x="317" y="223" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1b5e20" text-anchor="middle">RF module</text>
+<text x="317" y="245" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#455a64" text-anchor="middle">MAX2769B</text>
+<text x="317" y="264" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#455a64" text-anchor="middle">2-bit I and Q, 19.2 MSPS</text>
+<text x="317" y="283" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#455a64" text-anchor="middle">19.2 MHz clock out</text>
+<rect x="238" y="351" width="158" height="22" rx="11" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.3"/>
+<text x="317" y="366.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1b5e20" text-anchor="middle">Verified on hardware</text>
+<line x1="174" y1="290" x2="222" y2="290" stroke="#37474f" stroke-width="2.4" marker-end="url(#a-ink)"/>
+<text x="198" y="281" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="middle">SMA</text>
+<line x1="412" y1="290" x2="556" y2="290" stroke="#37474f" stroke-width="2.4" marker-end="url(#a-ink)" marker-start="url(#a-ink)"/>
+<text x="484" y="262" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="middle">socket J3:</text>
+<text x="484" y="276" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="middle">10 signals, 3.3 V, GND</text>
+<rect x="560" y="90" width="300" height="470" rx="10" fill="#e8eaf6" stroke="#5c6bc0" stroke-width="1.8"/>
+<text x="710" y="118" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1a237e" text-anchor="middle">Carrier, Rev D</text>
+<rect x="578" y="135" width="264" height="112" rx="7" fill="#ffffff" stroke="#9fa8da" stroke-width="1.4"/>
+<text x="710" y="157" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1a237e" text-anchor="middle">ECP5 FPGA  U8</text>
+<text x="710" y="176" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#455a64" text-anchor="middle">gateware, RISC-V CPU, firmware</text>
+<rect x="578" y="258" width="264" height="64" rx="7" fill="#ffffff" stroke="#9fa8da" stroke-width="1.4"/>
+<text x="710" y="280" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1a237e" text-anchor="middle">STM32  U11</text>
+<text x="710" y="299" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#455a64" text-anchor="middle">position engine, USB serial port on J4</text>
+<rect x="578" y="334" width="264" height="52" rx="7" fill="#ffffff" stroke="#9fa8da" stroke-width="1.4"/>
+<text x="710" y="356" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1a237e" text-anchor="middle">SDRAM U10, flash U9</text>
+<text x="710" y="375" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#455a64" text-anchor="middle">32 MiB and 2 MiB</text>
+<rect x="578" y="398" width="264" height="60" rx="7" fill="#ffffff" stroke="#9fa8da" stroke-width="1.4"/>
+<text x="710" y="420" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1a237e" text-anchor="middle">FT2232H  U7</text>
+<text x="710" y="439" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#455a64" text-anchor="middle">enumerates on J1, switches the rails</text>
+<rect x="578" y="468" width="264" height="44" rx="7" fill="#ffffff" stroke="#9fa8da" stroke-width="1.4"/>
+<text x="710" y="487" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1a237e" text-anchor="middle">J6 expansion header</text>
+<text x="710" y="504" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#455a64" text-anchor="middle">status display, or the battery board</text>
+<rect x="631" y="524" width="158" height="22" rx="11" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.3"/>
+<text x="710" y="539.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1b5e20" text-anchor="middle">Verified on hardware</text>
+<rect x="1010" y="90" width="170" height="470" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="1.8"/>
+<text x="1095" y="118" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#5d4037" text-anchor="middle">Host</text>
+<text x="1095" y="150" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#455a64" text-anchor="middle">PC (Windows, Linux)</text>
+<text x="1095" y="169" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#455a64" text-anchor="middle">or Raspberry Pi</text>
+<text x="1095" y="207" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#455a64" text-anchor="middle">reads the serial port</text>
+<text x="1095" y="226" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#455a64" text-anchor="middle">runs the tools,</text>
+<text x="1095" y="245" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#455a64" text-anchor="middle">viewers and logger</text>
+<text x="1095" y="283" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#455a64" text-anchor="middle">Pi: PPS input</text>
+<line x1="842" y1="170" x2="1004" y2="170" stroke="#37474f" stroke-width="2.4" marker-end="url(#a-ink)" marker-start="url(#a-ink)"/>
+<text x="923" y="152" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#455a64" text-anchor="middle">TP6, TP7 UART</text>
+<text x="923" y="165" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#455a64" text-anchor="middle">console image</text>
+<line x1="842" y1="224" x2="1004" y2="224" stroke="#2e7d32" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#a-pps)"/>
+<text x="923" y="206" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1b5e20" text-anchor="middle">TP6: PPS (not yet tested)</text>
+<text x="923" y="219" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#1b5e20" text-anchor="middle">primary image</text>
+<line x1="842" y1="300" x2="1004" y2="300" stroke="#37474f" stroke-width="2.4" marker-end="url(#a-ink)" marker-start="url(#a-ink)"/>
+<text x="923" y="282" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#455a64" text-anchor="middle">J4 USB-C: STM32 serial</text>
+<text x="923" y="295" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#455a64" text-anchor="middle">primary image</text>
+<line x1="842" y1="432" x2="1004" y2="432" stroke="#37474f" stroke-width="2.4" marker-start="url(#a-ink)"/>
+<text x="923" y="414" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#455a64" text-anchor="middle">J1 USB-C: power</text>
+<text x="923" y="427" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#455a64" text-anchor="middle">(FT2232H)</text>
+<text x="923" y="252" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#bf360c" text-anchor="middle">TP6 is shared:</text>
+<text x="923" y="266" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#bf360c" text-anchor="middle">UART or PPS, not both</text>
+<rect x="560" y="598" width="300" height="62" rx="10" fill="#eceff1" stroke="#607d8b" stroke-width="1.8"/>
+<text x="710" y="622" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#263238" text-anchor="middle">SEGGER J-Link</text>
+<text x="710" y="644" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#455a64" text-anchor="middle">J2: FPGA JTAG, J5: STM32 SWD</text>
+<line x1="710" y1="598" x2="710" y2="562" stroke="#37474f" stroke-width="2.4" marker-end="url(#a-ink)"/>
+<text x="24" y="686" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#455a64" text-anchor="start">Verified on hardware = seen working on the first board. The primary image uses J4 for data and TP6 for the PPS output; the console image has not been tried on a board.</text>
+</svg>

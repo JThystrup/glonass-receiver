@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 650" width="1080" height="650" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img">
+<title>RF module: board view and connector J401 pinout</title>
+<desc>Top view of the 40 mm RF module with its main parts numbered, and the 20 pins of header J401 with the signal and direction of each.</desc>
+<defs><marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474f"/></marker><marker id="a-clock" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ef6c00"/></marker><marker id="a-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1565c0"/></marker><marker id="a-status" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#00796b"/></marker><marker id="a-spi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8e24aa"/></marker><marker id="a-pps" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker><marker id="a-3v3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62828"/></marker><marker id="a-gnd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#546e7a"/></marker><pattern id="hatch-red" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#ffcdd2"/><line x1="0" y1="0" x2="0" y2="8" stroke="#e57373" stroke-width="2.2"/></pattern><pattern id="hatch-grey" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="8" height="8" fill="#f5f5f5"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cfd8dc" stroke-width="2"/></pattern><pattern id="hatch-amber" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff8e1"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ffcc80" stroke-width="2"/></pattern></defs>
+<rect width="1080" height="650" fill="#ffffff"/>
+<text x="540" y="32" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#263238" text-anchor="middle">RF module: where things are, and what the 20 pins carry</text>
+<text x="40" y="62" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#455a64" text-anchor="start">Component side (the side that faces the carrier). SMA on the right edge.</text>
+<rect x="40" y="76" width="320" height="320" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2.2"/>
+<circle cx="68" cy="104" r="14.8" fill="#ffffff" stroke="#90a4ae" stroke-width="1.5"/>
+<circle cx="68" cy="104" r="8.8" fill="#e0e0e0" stroke="#78909c" stroke-width="1.2"/>
+<circle cx="332" cy="104" r="14.8" fill="#ffffff" stroke="#90a4ae" stroke-width="1.5"/>
+<circle cx="332" cy="104" r="8.8" fill="#e0e0e0" stroke="#78909c" stroke-width="1.2"/>
+<circle cx="68" cy="368" r="14.8" fill="#ffffff" stroke="#90a4ae" stroke-width="1.5"/>
+<circle cx="68" cy="368" r="8.8" fill="#e0e0e0" stroke="#78909c" stroke-width="1.2"/>
+<circle cx="332" cy="368" r="14.8" fill="#ffffff" stroke="#90a4ae" stroke-width="1.5"/>
+<circle cx="332" cy="368" r="8.8" fill="#e0e0e0" stroke="#78909c" stroke-width="1.2"/>
+<rect x="297.6" y="197.6" width="74.4" height="76.8" rx="2" fill="#cfd8dc" stroke="#37474f" stroke-width="1.6"/>
+<rect x="313.6" y="213.6" width="25.6" height="44.8" rx="2" fill="#eceff1" stroke="#37474f" stroke-width="1.2"/>
+<rect x="220" y="215.1" width="40" height="40" rx="2" fill="#455a64" stroke="#263238" stroke-width="1.2"/>
+<rect x="234" y="168.4" width="15.2" height="12" rx="2" fill="#90a4ae" stroke="#263238" stroke-width="1.2"/>
+<rect x="212" y="302.56" width="19.2" height="16" rx="2" fill="#8d6e63" stroke="#4e342e" stroke-width="1.2"/>
+<rect x="148" y="169.8" width="22.4" height="24" rx="2" fill="#455a64" stroke="#263238" stroke-width="1.2"/>
+<rect x="303.2" y="234.4" width="8" height="11.2" rx="2" fill="#b0bec5" stroke="#263238" stroke-width="1.2"/>
+<rect x="293.6" y="234" width="8" height="12" rx="2" fill="#b0bec5" stroke="#263238" stroke-width="1.2"/>
+<circle cx="142.4" cy="294.4" r="4" fill="#ffd54f" stroke="#f9a825" stroke-width="1.2"/>
+<circle cx="287.2" cy="202.4" r="4" fill="#ffd54f" stroke="#f9a825" stroke-width="1.2"/>
+<rect x="67.6" y="183.2" width="40.8" height="105.6" rx="2" fill="#37474f" stroke="#263238" stroke-width="1.2"/>
+<rect x="65.6" y="187.88" width="13.6" height="4.8" rx="1" fill="#c62828" stroke="none" stroke-width="1.5"/>
+<rect x="96.8" y="187.88" width="13.6" height="4.8" rx="1" fill="#546e7a" stroke="none" stroke-width="1.5"/>
+<rect x="65.6" y="198.04" width="13.6" height="4.8" rx="1" fill="#c62828" stroke="none" stroke-width="1.5"/>
+<rect x="96.8" y="198.04" width="13.6" height="4.8" rx="1" fill="#ef6c00" stroke="none" stroke-width="1.5"/>
+<rect x="65.6" y="208.2" width="13.6" height="4.8" rx="1" fill="#546e7a" stroke="none" stroke-width="1.5"/>
+<rect x="96.8" y="208.2" width="13.6" height="4.8" rx="1" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="65.6" y="218.36" width="13.6" height="4.8" rx="1" fill="#546e7a" stroke="none" stroke-width="1.5"/>
+<rect x="96.8" y="218.36" width="13.6" height="4.8" rx="1" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="65.6" y="228.52" width="13.6" height="4.8" rx="1" fill="#546e7a" stroke="none" stroke-width="1.5"/>
+<rect x="96.8" y="228.52" width="13.6" height="4.8" rx="1" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="65.6" y="238.68" width="13.6" height="4.8" rx="1" fill="#546e7a" stroke="none" stroke-width="1.5"/>
+<rect x="96.8" y="238.68" width="13.6" height="4.8" rx="1" fill="#1565c0" stroke="none" stroke-width="1.5"/>
+<rect x="65.6" y="248.84" width="13.6" height="4.8" rx="1" fill="#546e7a" stroke="none" stroke-width="1.5"/>
+<rect x="96.8" y="248.84" width="13.6" height="4.8" rx="1" fill="#8e24aa" stroke="none" stroke-width="1.5"/>
+<rect x="65.6" y="259" width="13.6" height="4.8" rx="1" fill="#546e7a" stroke="none" stroke-width="1.5"/>
+<rect x="96.8" y="259" width="13.6" height="4.8" rx="1" fill="#8e24aa" stroke="none" stroke-width="1.5"/>
+<rect x="65.6" y="269.16" width="13.6" height="4.8" rx="1" fill="#546e7a" stroke="none" stroke-width="1.5"/>
+<rect x="96.8" y="269.16" width="13.6" height="4.8" rx="1" fill="#8e24aa" stroke="none" stroke-width="1.5"/>
+<rect x="65.6" y="279.32" width="13.6" height="4.8" rx="1" fill="#00796b" stroke="none" stroke-width="1.5"/>
+<rect x="96.8" y="279.32" width="13.6" height="4.8" rx="1" fill="#00796b" stroke="none" stroke-width="1.5"/>
+<path d="M56.4 185.28 L64.4 190.28 L56.4 195.28 z" stroke="none" stroke-width="1.5" fill="#c62828"/>
+<text x="60.4" y="180.28" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#c62828" text-anchor="middle">pin 1</text>
+<line x1="340" y1="236" x2="338" y2="184" stroke="#546e7a" stroke-width="1"/>
+<circle cx="338" cy="184" r="10" fill="#ffffff" stroke="#37474f" stroke-width="1.5"/>
+<text x="338" y="188.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238" text-anchor="middle">1</text>
+<line x1="302.4" y1="240" x2="302.4" y2="284" stroke="#546e7a" stroke-width="1"/>
+<circle cx="302.4" cy="284" r="10" fill="#ffffff" stroke="#37474f" stroke-width="1.5"/>
+<text x="302.4" y="288.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238" text-anchor="middle">2</text>
+<circle cx="240" cy="235.2" r="10" fill="#ffffff" stroke="#37474f" stroke-width="1.5"/>
+<text x="240" y="239.7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238" text-anchor="middle">3</text>
+<line x1="241.6" y1="174.4" x2="241.6" y2="152.4" stroke="#546e7a" stroke-width="1"/>
+<circle cx="241.6" cy="152.4" r="10" fill="#ffffff" stroke="#37474f" stroke-width="1.5"/>
+<text x="241.6" y="156.9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238" text-anchor="middle">4</text>
+<line x1="221.6" y1="310.4" x2="221.6" y2="334.4" stroke="#546e7a" stroke-width="1"/>
+<circle cx="221.6" cy="334.4" r="10" fill="#ffffff" stroke="#37474f" stroke-width="1.5"/>
+<text x="221.6" y="338.9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238" text-anchor="middle">5</text>
+<line x1="159.2" y1="181.6" x2="159.2" y2="157.6" stroke="#546e7a" stroke-width="1"/>
+<circle cx="159.2" cy="157.6" r="10" fill="#ffffff" stroke="#37474f" stroke-width="1.5"/>
+<text x="159.2" y="162.1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238" text-anchor="middle">6</text>
+<line x1="88" y1="236" x2="122" y2="236" stroke="#546e7a" stroke-width="1"/>
+<circle cx="122" cy="236" r="10" fill="#ffffff" stroke="#37474f" stroke-width="1.5"/>
+<text x="122" y="240.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238" text-anchor="middle">7</text>
+<line x1="332" y1="368" x2="306" y2="368" stroke="#546e7a" stroke-width="1"/>
+<circle cx="306" cy="368" r="10" fill="#ffffff" stroke="#37474f" stroke-width="1.5"/>
+<text x="306" y="372.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238" text-anchor="middle">8</text>
+<line x1="142.4" y1="294.4" x2="142.4" y2="316.4" stroke="#546e7a" stroke-width="1"/>
+<circle cx="142.4" cy="316.4" r="10" fill="#ffffff" stroke="#37474f" stroke-width="1.5"/>
+<text x="142.4" y="320.9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238" text-anchor="middle">9</text>
+<circle cx="50" cy="425" r="9" fill="#ffffff" stroke="#37474f" stroke-width="1.4"/>
+<text x="50" y="429.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238" text-anchor="middle">1</text>
+<text x="68" y="430" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#263238" text-anchor="start">SMA antenna input J101 (edge launch, 50 ohm)</text>
+<circle cx="50" cy="447" r="9" fill="#ffffff" stroke="#37474f" stroke-width="1.4"/>
+<text x="50" y="451.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238" text-anchor="middle">2</text>
+<text x="68" y="452" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#263238" text-anchor="start">ESD diode D101 and antenna-bias inductor L101</text>
+<circle cx="50" cy="469" r="9" fill="#ffffff" stroke="#37474f" stroke-width="1.4"/>
+<text x="50" y="473.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238" text-anchor="middle">3</text>
+<text x="68" y="474" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#263238" text-anchor="start">MAX2769B GNSS receiver U201</text>
+<circle cx="50" cy="491" r="9" fill="#ffffff" stroke="#37474f" stroke-width="1.4"/>
+<text x="50" y="495.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238" text-anchor="middle">4</text>
+<text x="68" y="496" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#263238" text-anchor="start">SAW filter FL201 (GLONASS L1)</text>
+<circle cx="50" cy="513" r="9" fill="#ffffff" stroke="#37474f" stroke-width="1.4"/>
+<text x="50" y="517.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238" text-anchor="middle">5</text>
+<text x="68" y="518" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#263238" text-anchor="start">19.2 MHz TCXO X301</text>
+<circle cx="50" cy="535" r="9" fill="#ffffff" stroke="#37474f" stroke-width="1.4"/>
+<text x="50" y="539.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238" text-anchor="middle">6</text>
+<text x="68" y="540" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#263238" text-anchor="start">3.0 V regulator U401, fed from the 3.3 V supply</text>
+<circle cx="50" cy="557" r="9" fill="#ffffff" stroke="#37474f" stroke-width="1.4"/>
+<text x="50" y="561.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238" text-anchor="middle">7</text>
+<text x="68" y="562" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#263238" text-anchor="start">header J401: 2 x 10, 1.27 mm pitch</text>
+<circle cx="50" cy="579" r="9" fill="#ffffff" stroke="#37474f" stroke-width="1.4"/>
+<text x="50" y="583.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238" text-anchor="middle">8</text>
+<text x="68" y="584" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#263238" text-anchor="start">four M2 holes on a 33 mm square</text>
+<circle cx="50" cy="601" r="9" fill="#ffffff" stroke="#37474f" stroke-width="1.4"/>
+<text x="50" y="605.5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238" text-anchor="middle">9</text>
+<text x="68" y="606" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#263238" text-anchor="start">ground test pads TP402 and TP403</text>
+<text x="800" y="62" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#263238" text-anchor="middle">Header J401, enlarged</text>
+<text x="800" y="82" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#455a64" text-anchor="middle">pin 1 at the top left, as on the board view</text>
+<rect x="736" y="100" width="62" height="34" rx="5" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="767" y="123" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#b71c1c" text-anchor="middle">pin 1</text>
+<text x="724" y="115" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#b71c1c" text-anchor="end">+3V3_J1</text>
+<text x="724" y="130" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="end">3.3 V in</text>
+<rect x="802" y="100" width="62" height="34" rx="5" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="833" y="123" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#37474f" text-anchor="middle">pin 2</text>
+<text x="876" y="115" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#37474f" text-anchor="start">GND</text>
+<text x="876" y="130" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="start">ground</text>
+<rect x="736" y="142" width="62" height="34" rx="5" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="767" y="165" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#b71c1c" text-anchor="middle">pin 3</text>
+<text x="724" y="157" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#b71c1c" text-anchor="end">+3V3_J1</text>
+<text x="724" y="172" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="end">3.3 V in</text>
+<rect x="802" y="142" width="62" height="34" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.6"/>
+<text x="833" y="165" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#bf360c" text-anchor="middle">pin 4</text>
+<text x="876" y="157" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#bf360c" text-anchor="start">CLKOUT_19M2</text>
+<text x="876" y="172" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="start">19.2 MHz clock, out</text>
+<rect x="736" y="184" width="62" height="34" rx="5" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="767" y="207" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#37474f" text-anchor="middle">pin 5</text>
+<text x="724" y="199" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#37474f" text-anchor="end">GND</text>
+<text x="724" y="214" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="end">ground</text>
+<rect x="802" y="184" width="62" height="34" rx="5" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="833" y="207" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0d47a1" text-anchor="middle">pin 6</text>
+<text x="876" y="199" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#0d47a1" text-anchor="start">ADC_I1</text>
+<text x="876" y="214" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="start">I sign, out</text>
+<rect x="736" y="226" width="62" height="34" rx="5" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="767" y="249" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#37474f" text-anchor="middle">pin 7</text>
+<text x="724" y="241" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#37474f" text-anchor="end">GND</text>
+<text x="724" y="256" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="end">ground</text>
+<rect x="802" y="226" width="62" height="34" rx="5" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="833" y="249" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0d47a1" text-anchor="middle">pin 8</text>
+<text x="876" y="241" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#0d47a1" text-anchor="start">ADC_I0</text>
+<text x="876" y="256" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="start">I magnitude, out</text>
+<rect x="736" y="268" width="62" height="34" rx="5" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="767" y="291" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#37474f" text-anchor="middle">pin 9</text>
+<text x="724" y="283" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#37474f" text-anchor="end">GND</text>
+<text x="724" y="298" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="end">ground</text>
+<rect x="802" y="268" width="62" height="34" rx="5" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="833" y="291" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0d47a1" text-anchor="middle">pin 10</text>
+<text x="876" y="283" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#0d47a1" text-anchor="start">ADC_Q1</text>
+<text x="876" y="298" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="start">Q sign, out</text>
+<rect x="736" y="310" width="62" height="34" rx="5" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="767" y="333" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#37474f" text-anchor="middle">pin 11</text>
+<text x="724" y="325" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#37474f" text-anchor="end">GND</text>
+<text x="724" y="340" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="end">ground</text>
+<rect x="802" y="310" width="62" height="34" rx="5" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="833" y="333" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0d47a1" text-anchor="middle">pin 12</text>
+<text x="876" y="325" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#0d47a1" text-anchor="start">ADC_Q0</text>
+<text x="876" y="340" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="start">Q magnitude, out</text>
+<rect x="736" y="352" width="62" height="34" rx="5" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="767" y="375" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#37474f" text-anchor="middle">pin 13</text>
+<text x="724" y="367" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#37474f" text-anchor="end">GND</text>
+<text x="724" y="382" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="end">ground</text>
+<rect x="802" y="352" width="62" height="34" rx="5" fill="#f3e5f5" stroke="#8e24aa" stroke-width="1.6"/>
+<text x="833" y="375" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#4a148c" text-anchor="middle">pin 14</text>
+<text x="876" y="367" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#4a148c" text-anchor="start">SPI_CS_N</text>
+<text x="876" y="382" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="start">chip select, in</text>
+<rect x="736" y="394" width="62" height="34" rx="5" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="767" y="417" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#37474f" text-anchor="middle">pin 15</text>
+<text x="724" y="409" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#37474f" text-anchor="end">GND</text>
+<text x="724" y="424" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="end">ground</text>
+<rect x="802" y="394" width="62" height="34" rx="5" fill="#f3e5f5" stroke="#8e24aa" stroke-width="1.6"/>
+<text x="833" y="417" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#4a148c" text-anchor="middle">pin 16</text>
+<text x="876" y="409" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#4a148c" text-anchor="start">SPI_SCLK</text>
+<text x="876" y="424" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="start">serial clock, in</text>
+<rect x="736" y="436" width="62" height="34" rx="5" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="767" y="459" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#37474f" text-anchor="middle">pin 17</text>
+<text x="724" y="451" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#37474f" text-anchor="end">GND</text>
+<text x="724" y="466" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="end">ground</text>
+<rect x="802" y="436" width="62" height="34" rx="5" fill="#f3e5f5" stroke="#8e24aa" stroke-width="1.6"/>
+<text x="833" y="459" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#4a148c" text-anchor="middle">pin 18</text>
+<text x="876" y="451" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#4a148c" text-anchor="start">SPI_SDATA</text>
+<text x="876" y="466" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="start">serial data, in</text>
+<rect x="736" y="478" width="62" height="34" rx="5" fill="#e0f2f1" stroke="#00796b" stroke-width="1.6"/>
+<text x="767" y="501" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#004d40" text-anchor="middle">pin 19</text>
+<text x="724" y="493" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#004d40" text-anchor="end">PLL_LD</text>
+<text x="724" y="508" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="end">PLL lock, out</text>
+<rect x="802" y="478" width="62" height="34" rx="5" fill="#e0f2f1" stroke="#00796b" stroke-width="1.6"/>
+<text x="833" y="501" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#004d40" text-anchor="middle">pin 20</text>
+<text x="876" y="493" font-family="Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="14" font-weight="700" fill="#004d40" text-anchor="start">ANTFLAG</text>
+<text x="876" y="508" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#455a64" text-anchor="start">antenna flag, out</text>
+<rect x="730" y="92" width="140" height="428" rx="8" fill="none" stroke="#90a4ae" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="800" y="542" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#455a64" text-anchor="middle">Odd pins on the left column, even pins on the right.</text>
+<text x="800" y="560" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#455a64" text-anchor="middle">Directions are as seen from the module.</text>
+</svg>

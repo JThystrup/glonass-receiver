@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 800" width="1400" height="800" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#37474f"/></marker>
+  </defs>
+  <rect width="1400" height="800" fill="#ffffff"/>
+  <text x="700" y="28" text-anchor="middle" font-size="22" font-weight="600" fill="#263238">Inside the FPGA: the carrier's primary image</text>
+
+  <!-- RF module -->
+  <rect x="20" y="80" width="150" height="390" rx="8" fill="#eceff1" stroke="#607d8b" stroke-width="1.5"/>
+  <text x="95" y="110" text-anchor="middle" font-size="16" font-weight="600" fill="#263238">RF module</text>
+  <text x="95" y="132" text-anchor="middle" font-size="13" fill="#455a64">MAX2769B</text>
+  <text x="95" y="152" text-anchor="middle" font-size="13" fill="#455a64">in socket J3</text>
+
+  <!-- FPGA outer -->
+  <rect x="270" y="40" width="1000" height="660" rx="10" fill="#f5f7fb" stroke="#3949ab" stroke-width="1.5"/>
+  <text x="290" y="64" font-size="16" font-weight="600" fill="#1a237e">FPGA: Lattice ECP5 LFE5U-25F</text>
+
+  <!-- signals from the RF module -->
+  <line x1="170" y1="120" x2="300" y2="120" stroke="#37474f" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="235" y="113" text-anchor="middle" font-size="12" fill="#37474f">CLKOUT 19.2 MHz</text>
+  <line x1="170" y1="165" x2="300" y2="165" stroke="#37474f" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="235" y="158" text-anchor="middle" font-size="12" fill="#37474f">PLL_LD, ANTFLAG</text>
+  <line x1="170" y1="275" x2="590" y2="275" stroke="#37474f" stroke-width="2" marker-end="url(#a)"/>
+  <text x="430" y="267" text-anchor="middle" font-size="13" fill="#37474f">I1 I0 Q1 Q0: 4 bits per sample, 19.2 million per second</text>
+  <line x1="170" y1="385" x2="300" y2="385" stroke="#37474f" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="235" y="378" text-anchor="middle" font-size="12" fill="#37474f">CLKOUT (watched)</text>
+  <line x1="300" y1="445" x2="170" y2="445" stroke="#37474f" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="235" y="438" text-anchor="middle" font-size="12" fill="#37474f">3-wire SPI</text>
+
+  <!-- column 1 -->
+  <rect x="300" y="80" width="220" height="110" rx="8" fill="#e0f7fa" stroke="#00acc1" stroke-width="1.5"/>
+  <text x="410" y="106" text-anchor="middle" font-size="15" font-weight="600" fill="#006064">Clock monitor</text>
+  <text x="410" y="127" text-anchor="middle" font-size="13" fill="#00838f">clk_counter.v</text>
+  <text x="410" y="147" text-anchor="middle" font-size="13" fill="#00838f">is CLKOUT running?</text>
+  <text x="410" y="167" text-anchor="middle" font-size="13" fill="#00838f">counts CLKOUT and clk96</text>
+
+  <rect x="300" y="345" width="220" height="145" rx="8" fill="#e8f5e9" stroke="#43a047" stroke-width="1.5"/>
+  <text x="410" y="371" text-anchor="middle" font-size="15" font-weight="600" fill="#1b5e20">MAX2769B configuration</text>
+  <text x="410" y="392" text-anchor="middle" font-size="12" fill="#2e7d32">max2769b_spi.v, max2769b_wdog.v</text>
+  <text x="410" y="414" text-anchor="middle" font-size="13" fill="#2e7d32">sends 8 register words</text>
+  <text x="410" y="434" text-anchor="middle" font-size="13" fill="#2e7d32">at start-up and on request,</text>
+  <text x="410" y="454" text-anchor="middle" font-size="13" fill="#2e7d32">and again while CLKOUT</text>
+  <text x="410" y="474" text-anchor="middle" font-size="13" fill="#2e7d32">is missing (the watchdog)</text>
+
+  <!-- column 2 -->
+  <rect x="590" y="80" width="220" height="110" rx="8" fill="#ffffff" stroke="#5c6bc0" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="700" y="106" text-anchor="middle" font-size="15" font-weight="600" fill="#1a237e">Virtual front end</text>
+  <text x="700" y="127" text-anchor="middle" font-size="13" fill="#283593">vfe_wb.v, sim_frontend.v</text>
+  <text x="700" y="147" text-anchor="middle" font-size="13" fill="#283593">10 simulated satellites</text>
+  <text x="700" y="167" text-anchor="middle" font-size="13" fill="#283593">harness images only</text>
+
+  <rect x="590" y="220" width="220" height="110" rx="8" fill="#e8eaf6" stroke="#5c6bc0" stroke-width="1.5"/>
+  <text x="700" y="246" text-anchor="middle" font-size="15" font-weight="600" fill="#1a237e">Sample hub</text>
+  <text x="700" y="267" text-anchor="middle" font-size="13" fill="#283593">sample_hub.v</text>
+  <text x="700" y="287" text-anchor="middle" font-size="13" fill="#283593">one sample stream and</text>
+  <text x="700" y="307" text-anchor="middle" font-size="13" fill="#283593">one 48-bit sample counter</text>
+  <text x="700" y="349" text-anchor="middle" font-size="13" font-style="italic" fill="#455a64">sources: live ADC, VFE, pattern, zero</text>
+
+  <line x1="700" y1="190" x2="700" y2="220" stroke="#37474f" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="690" y="209" text-anchor="end" font-size="12" fill="#37474f">samples, sample_en</text>
+
+  <!-- column 3 -->
+  <rect x="880" y="80" width="250" height="110" rx="8" fill="#fff3e0" stroke="#fb8c00" stroke-width="1.5"/>
+  <text x="1005" y="106" text-anchor="middle" font-size="15" font-weight="600" fill="#e65100">Correlator bank</text>
+  <text x="1005" y="127" text-anchor="middle" font-size="12" fill="#ef6c00">corr_wb.v, corr_top.v, corr_engine.v</text>
+  <text x="1005" y="147" text-anchor="middle" font-size="13" fill="#ef6c00">2 engines x 5 slots = 10 channels</text>
+  <text x="1005" y="167" text-anchor="middle" font-size="13" fill="#ef6c00">runs at 96 MHz (clk96)</text>
+
+  <rect x="880" y="220" width="250" height="110" rx="8" fill="#e8eaf6" stroke="#5c6bc0" stroke-width="1.5"/>
+  <text x="1005" y="246" text-anchor="middle" font-size="15" font-weight="600" fill="#1a237e">Capture</text>
+  <text x="1005" y="267" text-anchor="middle" font-size="13" fill="#283593">capture_stream.v</text>
+  <text x="1005" y="287" text-anchor="middle" font-size="13" fill="#283593">snapshots into the SDRAM</text>
+  <text x="1005" y="307" text-anchor="middle" font-size="13" fill="#283593">(a 28 MiB buffer)</text>
+
+  <rect x="880" y="360" width="250" height="110" rx="8" fill="#e0f7fa" stroke="#00acc1" stroke-width="1.5"/>
+  <text x="1005" y="386" text-anchor="middle" font-size="15" font-weight="600" fill="#006064">PPS generator</text>
+  <text x="1005" y="407" text-anchor="middle" font-size="13" fill="#00838f">pps_gen.v</text>
+  <text x="1005" y="427" text-anchor="middle" font-size="13" fill="#00838f">a pulse on a chosen sample</text>
+  <text x="1005" y="447" text-anchor="middle" font-size="13" fill="#00838f">(live: timed by CLKOUT)</text>
+
+  <!-- hub to its three consumers -->
+  <line x1="810" y1="275" x2="845" y2="275" stroke="#37474f" stroke-width="2"/>
+  <line x1="845" y1="135" x2="845" y2="415" stroke="#37474f" stroke-width="2"/>
+  <line x1="845" y1="135" x2="880" y2="135" stroke="#37474f" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="845" y1="275" x2="880" y2="275" stroke="#37474f" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="845" y1="415" x2="880" y2="415" stroke="#37474f" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- PPS pin -->
+  <line x1="1130" y1="415" x2="1295" y2="415" stroke="#37474f" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="1295" y="385" width="95" height="60" rx="8" fill="#eceff1" stroke="#607d8b" stroke-width="1.5"/>
+  <text x="1342" y="410" text-anchor="middle" font-size="13" font-weight="600" fill="#263238">PPS pin</text>
+  <text x="1342" y="430" text-anchor="middle" font-size="13" fill="#455a64">TP6 (D5)</text>
+
+  <!-- CSR tags -->
+  <g font-size="10" font-weight="600" text-anchor="middle" fill="#37474f">
+    <rect x="474" y="72" width="36" height="16" rx="4" fill="#ffffff" stroke="#607d8b"/><text x="492" y="84">CSR</text>
+    <rect x="474" y="337" width="36" height="16" rx="4" fill="#ffffff" stroke="#607d8b"/><text x="492" y="349">CSR</text>
+    <rect x="764" y="72" width="36" height="16" rx="4" fill="#ffffff" stroke="#607d8b"/><text x="782" y="84">CSR</text>
+    <rect x="764" y="212" width="36" height="16" rx="4" fill="#ffffff" stroke="#607d8b"/><text x="782" y="224">CSR</text>
+    <rect x="1084" y="72" width="36" height="16" rx="4" fill="#ffffff" stroke="#607d8b"/><text x="1102" y="84">CSR</text>
+    <rect x="1084" y="212" width="36" height="16" rx="4" fill="#ffffff" stroke="#607d8b"/><text x="1102" y="224">CSR</text>
+    <rect x="1084" y="352" width="36" height="16" rx="4" fill="#ffffff" stroke="#607d8b"/><text x="1102" y="364">CSR</text>
+  </g>
+
+  <!-- bus -->
+  <rect x="300" y="520" width="930" height="24" rx="4" fill="#cfd8dc" stroke="#607d8b" stroke-width="1.5"/>
+  <text x="765" y="537" text-anchor="middle" font-size="13" font-weight="600" fill="#263238">CPU bus: Wishbone and CSR registers (sys, 48 MHz)</text>
+  <g stroke="#607d8b" stroke-width="2">
+    <line x1="385" y1="544" x2="385" y2="575"/>
+    <line x1="575" y1="544" x2="575" y2="575"/>
+    <line x1="765" y1="544" x2="765" y2="575"/>
+    <line x1="955" y1="544" x2="955" y2="575"/>
+    <line x1="1145" y1="544" x2="1145" y2="575"/>
+  </g>
+
+  <!-- CPU row -->
+  <rect x="300" y="575" width="170" height="95" rx="8" fill="#e8eaf6" stroke="#5c6bc0" stroke-width="1.5"/>
+  <text x="385" y="602" text-anchor="middle" font-size="15" font-weight="600" fill="#1a237e">VexRiscv CPU</text>
+  <text x="385" y="626" text-anchor="middle" font-size="13" fill="#283593">RV32IM, 48 MHz</text>
+  <text x="385" y="646" text-anchor="middle" font-size="13" fill="#283593">4 + 4 KiB caches</text>
+
+  <rect x="490" y="575" width="170" height="95" rx="8" fill="#e8eaf6" stroke="#5c6bc0" stroke-width="1.5"/>
+  <text x="575" y="602" text-anchor="middle" font-size="15" font-weight="600" fill="#1a237e">sram</text>
+  <text x="575" y="626" text-anchor="middle" font-size="13" fill="#283593">48 KiB block RAM:</text>
+  <text x="575" y="646" text-anchor="middle" font-size="13" fill="#283593">data, stack, hot code</text>
+
+  <rect x="680" y="575" width="170" height="95" rx="8" fill="#e8eaf6" stroke="#5c6bc0" stroke-width="1.5"/>
+  <text x="765" y="602" text-anchor="middle" font-size="15" font-weight="600" fill="#1a237e">SPI flash controller</text>
+  <text x="765" y="626" text-anchor="middle" font-size="13" fill="#283593">boot code, firmware</text>
+  <text x="765" y="646" text-anchor="middle" font-size="13" fill="#283593">dual read, 24 MHz</text>
+
+  <rect x="870" y="575" width="170" height="95" rx="8" fill="#e8eaf6" stroke="#5c6bc0" stroke-width="1.5"/>
+  <text x="955" y="602" text-anchor="middle" font-size="15" font-weight="600" fill="#1a237e">SDRAM</text>
+  <text x="955" y="626" text-anchor="middle" font-size="13" fill="#283593">LiteDRAM controller</text>
+  <text x="955" y="646" text-anchor="middle" font-size="13" fill="#283593">main RAM, captures</text>
+
+  <rect x="1060" y="575" width="170" height="95" rx="8" fill="#e8eaf6" stroke="#5c6bc0" stroke-width="1.5"/>
+  <text x="1145" y="600" text-anchor="middle" font-size="15" font-weight="600" fill="#1a237e">Host link</text>
+  <text x="1145" y="621" text-anchor="middle" font-size="12" fill="#283593">SPI link to the STM32:</text>
+  <text x="1145" y="638" text-anchor="middle" font-size="12" fill="#283593">console + engine channels</text>
+  <text x="1145" y="657" text-anchor="middle" font-size="12" fill="#283593">(or a UART on TP6, TP7)</text>
+
+  <!-- outside chips -->
+  <g stroke="#37474f" stroke-width="1.5" fill="none">
+    <line x1="765" y1="670" x2="765" y2="725" marker-start="url(#a)" marker-end="url(#a)"/>
+    <line x1="955" y1="670" x2="955" y2="725" marker-start="url(#a)" marker-end="url(#a)"/>
+    <line x1="1145" y1="670" x2="1145" y2="725" marker-start="url(#a)" marker-end="url(#a)"/>
+  </g>
+  <rect x="680" y="725" width="170" height="60" rx="8" fill="#eceff1" stroke="#607d8b" stroke-width="1.5"/>
+  <text x="765" y="750" text-anchor="middle" font-size="13" font-weight="600" fill="#263238">SPI flash chip</text>
+  <text x="765" y="769" text-anchor="middle" font-size="13" fill="#455a64">bitstream, BIOS, firmware</text>
+  <rect x="870" y="725" width="170" height="60" rx="8" fill="#eceff1" stroke="#607d8b" stroke-width="1.5"/>
+  <text x="955" y="750" text-anchor="middle" font-size="13" font-weight="600" fill="#263238">SDRAM chip</text>
+  <text x="955" y="769" text-anchor="middle" font-size="13" fill="#455a64">32 MiB, W9825G6KB</text>
+  <rect x="1060" y="725" width="170" height="60" rx="8" fill="#eceff1" stroke="#607d8b" stroke-width="1.5"/>
+  <text x="1145" y="746" text-anchor="middle" font-size="13" font-weight="600" fill="#263238">STM32</text>
+  <text x="1145" y="763" text-anchor="middle" font-size="13" fill="#455a64">USB to the PC,</text>
+  <text x="1145" y="779" text-anchor="middle" font-size="13" fill="#455a64">position engine</text>
+
+  <!-- legend -->
+  <g font-size="13" fill="#37474f">
+    <rect x="24" y="722" width="16" height="16" rx="3" fill="#e8eaf6" stroke="#5c6bc0"/><text x="48" y="735">sys clock, 48 MHz</text>
+    <rect x="24" y="746" width="16" height="16" rx="3" fill="#fff3e0" stroke="#fb8c00"/><text x="48" y="759">clk96, 96 MHz</text>
+    <rect x="24" y="770" width="16" height="16" rx="3" fill="#e0f7fa" stroke="#00acc1"/><text x="48" y="783">CLKOUT, 19.2 MHz (or sys)</text>
+    <rect x="300" y="722" width="16" height="16" rx="3" fill="#ffffff" stroke="#5c6bc0" stroke-dasharray="4 3"/><text x="324" y="735">only in some images</text>
+    <rect x="300" y="746" width="36" height="16" rx="4" fill="#ffffff" stroke="#607d8b"/><text x="318" y="758" font-size="10" font-weight="600" text-anchor="middle">CSR</text><text x="344" y="759">registers on the CPU bus</text>
+    <rect x="300" y="770" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#43a047"/><text x="324" y="783">the FPGA's own oscillator, 2.42 MHz, gated</text>
+  </g>
+</svg>

@@ -1,0 +1,95 @@
+(version 1)
+
+# GLONASS L1OF RF module - custom design rules
+#
+# Stackup: JLCPCB 6-layer, L1-L2 = 0.1164 mm 2116 prepreg, Dk 4.16.
+# The RF path is a COPLANAR WAVEGUIDE WITH GROUND on L1 referenced to the
+# solid L2 ground plane: 0.235 mm trace, 0.20 mm gap to the flanking pour.
+# Those two numbers are a matched pair - changing one without recomputing
+# the other changes the impedance. See hardware/DESIGN.md.
+
+# The coplanar gap. Ground pour must come no closer than 0.20 mm to an RF
+# trace, because that gap is part of what sets the 50 ohm.
+(rule "RF coplanar gap to ground"
+	(constraint clearance (min 0.2mm))
+	(condition "A.NetClass == 'RF_50' && B.NetName == 'GND'"))
+
+# The full moat is reserved for the nets that actually switch during reception:
+# CLKOUT_19M2 and the four ADC data lines (net class IQ), running within
+# centimetres of an LNA input looking for -130 dBm. Scoping it to "all non-RF
+# signals" was wrong - it fired against DC rails and static straps, which do not
+# coupleAC into anything, and it is unachievable at a 0.5 mm-pitch QFN anyway.
+(rule "RF keepaway from the switching bus"
+	(constraint clearance (min 0.5mm))
+	(condition "A.NetClass == 'RF_50' && B.NetClass == 'IQ' && A.Type == 'Track' && B.Type == 'Track'"))
+
+# Everything else that is not ground keeps a smaller but real distance. Static
+# straps (IDLE, SHDN, PGM), slow status lines (PLL_LD, ANTFLAG) and DC rails do
+# not switch during reception, so they do not earn the full moat - but they
+# should still not be laid alongside an RF trace.
+(rule "RF keepaway from other signals"
+	(constraint clearance (min 0.25mm))
+	(condition "A.NetClass == 'RF_50' && B.NetClass != 'RF_50' && B.NetClass != 'IQ' && B.NetName != 'GND' && A.Type == 'Track' && B.Type == 'Track'"))
+
+# I/Q + CLKOUT skew. This is a SANITY BOUND, not a timing requirement.
+#
+# The bus is source-synchronous at 19.2 MHz - a 52.08 ns period. On this
+# stackup a trace runs 5.95 ps/mm, so the worst mismatch physically possible
+# on a 40 mm board is 0.238 ns, which is 0.46 % of a period and fits 109x
+# inside the half-period setup budget. The host is also on the far end of a
+# ribbon cable whose pair-to-pair skew dwarfs anything the PCB contributes.
+#
+# The rule exists to stop an autorouter taking one data line the long way
+# round the board, nothing more. 10 mm is deliberately generous.
+#
+# DO NOT ADD SERPENTINE MEANDERS TO MEET THIS. Meanders next to a -130 dBm
+# LNA input cost more in coupled area than the 0.06 ns of skew they recover.
+# If a net cannot make 10 mm by routing sensibly, move J401 or the resistor,
+# or raise this number - do not tune length.
+#
+# Covers the named J401-side segments. Each signal is split in two by its
+# series resistor (U201 -> Net-(U201-*) -> R40x -> ADC_* -> J401), so keep
+# R405-R409 in a tight row near U201 and the unnamed stubs stay equal by
+# construction.
+(rule "I/Q and CLKOUT skew"
+	(constraint skew (max 10mm))
+	(condition "A.NetClass == 'IQ'"))
+
+# ---------------------------------------------------------------------------
+# NOT SOLVABLE HERE: the five J101 copper-to-edge errors.
+#
+# J101 is an END-LAUNCH SMA. Its pads are SUPPOSED to run out to the board
+# edge - that is how the connector clamps on - so DRC reports 5 copper-to-edge
+# errors that are all correct behaviour. Handle them as DRC EXCLUSIONS
+# (right-click the marker -> "Exclude this violation"), which KiCad stores per
+# instance in glonass_rf.kicad_pro. Do NOT silence them by lowering the global
+# edge clearance, which would disarm the check for the whole board.
+#
+# Two things were tried here and both failed, so don't repeat them:
+#   1. (constraint edge_clearance (min 0mm)) scoped to J101 - a rule can never
+#      RELAX the Board Setup minimum; KiCad takes the most restrictive of the
+#      two. Verified: even with NO condition at all, the 5 errors remained.
+#   2. Inverting it - Board Setup 0 mm plus a rule enforcing 0.2 mm on
+#      "!A.memberOfFootprint('J101')" - still 5 errors, so memberOfFootprint()
+#      does not match pad/edge-segment pairs in the edge-clearance check.
+# ---------------------------------------------------------------------------
+
+# A via in the RF path is an impedance discontinuity and a stub. The whole
+# chain SMA -> LNA2 -> LNAOUT -> SAW -> MIXIN is meant to stay on L1.
+# Downgraded to a warning rather than an error so it flags intent without
+# blocking a deliberate exception.
+(rule "RF should not change layer"
+	(constraint disallow via)
+	(condition "A.NetClass == 'RF_50'")
+	(severity warning))
+
+# NOTE ON PROPERTY NAMES (learned the hard way, 2026-08-14):
+# the property is NetName, NOT Net. "B.Net" is not a valid property - it
+# evaluates to empty, so "B.Net == 'GND'" is always FALSE (rule silently never
+# applies) and "B.Net != 'GND'" is always TRUE (rule fires on everything).
+# Both mistakes were live in this file until the RF nets were first routed.
+#
+# The moat rule is also restricted to Track-vs-Track. Pad proximity near the
+# parts is unavoidable: U201 is a 0.5 mm-pitch QFN, so a trace entering MIXIN
+# (pin 5) physically cannot stand 0.5 mm off VCCRF (pin 4). The moat is about
+# parallel coupling in open board area, not about pad adjacency at the package.

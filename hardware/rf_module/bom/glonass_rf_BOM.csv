@@ -1,0 +1,22 @@
+Item,Qty,Designators,Value,Recommended rating,Package,MPN,LCSC,Manufacturer,Fit
+1,3,C101 C208 C209,47pF C0G,"50 V, +/-5%",C_0402_1005Metric,(generic),,any reputable,fit
+2,2,C102 C207,100pF C0G,"50 V, +/-5%",C_0402_1005Metric,(generic),,any reputable,fit
+3,8,C103 C201 C202 C203 C204 C205 C206 C301,100nF X7R,"16 V min (25 V pref), +/-10%",C_0402_1005Metric,(generic),,any reputable,fit
+4,1,C104,47pF C0G,"50 V, +/-5%",C_0402_1005Metric,(generic),,any reputable,DNP
+5,1,C302,10nF X7R,"25 V, +/-10%",C_0402_1005Metric,(generic),,any reputable,fit
+6,3,C401 C402 C403,1uF X7R,"16 V, X7R not X5R",C_0603_1608Metric,(generic),,any reputable,fit
+7,1,CLF1,1nF C0G,"50 V, +/-5%",C_0603_1608Metric,GRM1885C1H102JA01D,C77026,Murata,fit
+8,1,CLF2,10nF C0G,"50 V, +/-5%",C_0603_1608Metric,GRM1885C1H103JA01J,C2215227,Murata,fit
+9,1,D101,ESD TVS 0.1pF bidir,per MPN,D_0402_1005Metric,SP0402B-ULC-01ETG,C468904,Littelfuse,fit
+10,1,FL201,SAW L1,per MPN,Filter_1109-5_1.1x0.9mm,B39162B8813P810,C2962560,Qualcomm / RF360,fit
+11,1,J101,SMA edge,per MPN,SMA_Amphenol_132289_EdgeMount,Amphenol 132289,,,fit
+12,1,J401,2x10 1.27mm,per MPN,PinHeader_2x10_P1.27mm_Vertical_SMD,FTSH-110-02-L-DV,C6950077,Samtec,fit
+13,1,L101,47nH,high-Q wirewound,L_0402_1005Metric,LQW15AN47NG00D,C22334,Murata,fit
+14,1,L401,600R@100MHz,>=200 mA,L_0603_1608Metric,(generic),,any reputable,fit
+15,1,R301,0R,jumper,R_0402_1005Metric,(generic),,any reputable,fit
+16,2,R401 R402,10k,"+/-1%, 1/16 W",R_0402_1005Metric,(generic),,any reputable,fit
+17,8,R405 R406 R407 R408 R409 R410 R411 R412,33R,"+/-1%, 1/16 W",R_0402_1005Metric,(generic),,any reputable,fit
+18,1,RLF1,1k 1%,+/-1%,R_0603_1608Metric,RC0603FR-071KL,C22548,Yageo,fit
+19,1,U201,MAX2769B,per MPN,TQFN-28-1EP_5x5mm_P0.5mm_EP3.25x3.25mm_ThermalVias,MAX2769BETI/V+,C118482,Analog Devices (Maxim),fit
+20,1,U401,TPS7A2030 3.0V,per MPN,SOT-23-5,TPS7A2030PDBVR,C963429,Texas Instruments,fit
+21,1,X301,19.2MHz TCXO,per MPN,Crystal_SMD_2016-4Pin_2.0x1.6mm,ECS-TXO-20CSMV4-192-AN-TR,,ECS Inc.,fit
